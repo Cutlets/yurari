@@ -12,12 +12,12 @@ draft: false
 ## GitHub Repository Cards
 GitHub repository cards display project details fetched from the GitHub API when the page loads.
 
-::github{repo="Cutlets/yurari"}
+::github{repo="withastro/astro"}
 
 Create a GitHub repository card with the code `::github{repo="<owner>/<repo>"}`.
 
 ```markdown
-::github{repo="Cutlets/yurari"}
+::github{repo="withastro/astro"}
 ```
 
 ## Admonitions

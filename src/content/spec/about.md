@@ -1,8 +1,8 @@
 # About Yurari
 
-[Yurari](https://github.com/Cutlets/yurari) is a static blog template built with Astro and maintained by [Cutlets](https://github.com/Cutlets). The original theme and bundled example posts come from [Fuwari](https://github.com/saicaca/fuwari) by saicaca.
+[Yurari](https://github.com/Cutlets/yurari) is a static blog template built with Astro. This demo uses Alex Example as its sample author profile.
 
-::github{repo="Cutlets/yurari"}
+The original theme and bundled example posts come from [Fuwari](https://github.com/saicaca/fuwari) by saicaca.
 
 > ### Credits for the bundled Fuwari images
 > - [Unsplash](https://unsplash.com/)
