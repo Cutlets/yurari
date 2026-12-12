@@ -27,9 +27,11 @@ import { remarkGithubAlerts } from "./src/plugins/remark-github-alerts.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 
+const site = process.env.SITE_URL?.trim() || undefined;
+
 // https://astro.build/config
 export default defineConfig({
-	site: "https://fuwari.vercel.app/",
+	site,
 	base: "/",
 	trailingSlash: "always",
 	integrations: [
@@ -100,7 +102,7 @@ export default defineConfig({
 			}
 		}),
         svelte(),
-		sitemap(),
+		...(site ? [sitemap()] : []),
 	],
 	markdown: {
 		processor: unified({

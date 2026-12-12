@@ -25,7 +25,7 @@ Mẫu blog tĩnh dựa trên [Fuwari](https://github.com/saicaca/fuwari) và đ�
    - Tệp nhị phân Node.js chính thức cho Linux có thể cần gói `libatomic` của bản phân phối. [Ghi chú phát hành Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
 3. Chỉnh sửa [`src/config.ts`](../src/config.ts) để tùy chỉnh blog, rồi chạy `pnpm dev`.
 4. Chạy `pnpm new-post <filename>` để tạo bài viết Markdown và chỉnh sửa trong `src/content/posts/`.
-5. Đặt `site` trong [`astro.config.mjs`](../astro.config.mjs) thành URL của trang web. Nếu xuất bản trên đường dẫn con như `/journal/`, hãy đặt cả `base`. Chạy `pnpm build` rồi triển khai `dist/` lên dịch vụ lưu trữ tĩnh. [Hướng dẫn triển khai Astro](https://docs.astro.build/en/guides/deploy/)
+5. Đặt biến môi trường `SITE_URL` khi build thành URL chính thức của trang web. Nếu xuất bản trên đường dẫn con như `/journal/`, hãy đặt `base` trong [`astro.config.mjs`](../astro.config.mjs). Chạy `pnpm build` rồi triển khai `dist/` lên dịch vụ lưu trữ tĩnh. [Hướng dẫn triển khai Astro](https://docs.astro.build/en/guides/deploy/)
 
 Để thử tìm kiếm Pagefind trên máy cục bộ, chạy `pnpm build` rồi `pnpm preview`.
 

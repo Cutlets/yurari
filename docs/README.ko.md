@@ -27,7 +27,7 @@
    - 공식 Linux 바이너리는 배포판에 따라 `libatomic` 패키지가 필요할 수 있습니다. [Node.js 26 LTS 릴리스 노트](https://nodejs.org/en/blog/release/v26.13.0)
 3. [`src/config.ts`](../src/config.ts)에서 블로그 설정을 수정한 뒤 `pnpm dev`를 실행합니다.
 4. `pnpm new-post <filename>`으로 새 Markdown 글을 만들고 `src/content/posts/`에서 수정합니다.
-5. [`astro.config.mjs`](../astro.config.mjs)의 `site`에 배포 URL을 설정합니다. `/journal/` 같은 하위 경로에 배포한다면 `base`도 지정합니다. `pnpm build`를 실행하고 `dist/`를 정적 호스팅에 배포합니다. [Astro 배포 가이드](https://docs.astro.build/en/guides/deploy/)
+5. 빌드 환경 변수 `SITE_URL`에 배포 URL을 지정합니다. `/journal/` 같은 하위 경로에 배포한다면 [`astro.config.mjs`](../astro.config.mjs)의 `base`에 해당 경로를 지정합니다. `pnpm build`를 실행하고 `dist/`를 정적 호스팅에 배포합니다. [Astro 배포 가이드](https://docs.astro.build/en/guides/deploy/)
 
 Pagefind 검색은 `pnpm build` 후 `pnpm preview`를 실행해 확인할 수 있습니다.
 

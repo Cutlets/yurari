@@ -36,7 +36,7 @@ A static blog template built with [Astro](https://astro.build) and based on [Fuw
    - The official Node.js binary for Linux may require your distribution's `libatomic` package. [Node.js 26 LTS release notes](https://nodejs.org/en/blog/release/v26.13.0)
 3. Edit [`src/config.ts`](src/config.ts) to customize your blog, then run `pnpm dev`.
 4. Run `pnpm new-post <filename>` to create a Markdown post and edit it in `src/content/posts/`.
-5. Set `site` in [`astro.config.mjs`](astro.config.mjs) to your production URL. If you publish under a subpath such as `/journal/`, set `base` to that path. Run `pnpm build` and publish `dist/` to a static host. [Astro deployment guide](https://docs.astro.build/en/guides/deploy/)
+5. Set the `SITE_URL` build environment variable to your production URL. If you publish under a subpath such as `/journal/`, set `base` in [`astro.config.mjs`](astro.config.mjs). Run `pnpm build` and publish `dist/` to a static host. [Astro deployment guide](https://docs.astro.build/en/guides/deploy/)
 
 To try Pagefind search locally, run `pnpm build` and then `pnpm preview`.
 

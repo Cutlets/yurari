@@ -1,15 +1,12 @@
 import { url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
 
-const robotsTxt = `
-User-agent: *
-Disallow: ${url("/_astro/")}
-
-Sitemap: ${new URL(url("/sitemap-index.xml"), import.meta.env.SITE).href}
-`.trim();
-
-export const GET: APIRoute = () => {
-	return new Response(robotsTxt, {
+export const GET: APIRoute = ({ site }) => {
+	const lines = ["User-agent: *", `Disallow: ${url("/_astro/")}`];
+	if (site) {
+		lines.push("", `Sitemap: ${new URL(url("/sitemap-index.xml"), site).href}`);
+	}
+	return new Response(lines.join("\n"), {
 		headers: {
 			"Content-Type": "text/plain; charset=utf-8",
 		},

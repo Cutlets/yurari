@@ -25,7 +25,7 @@ Una plantilla de blog estático basada en [Fuwari](https://github.com/saicaca/fu
    - El binario oficial de Node.js para Linux puede requerir el paquete `libatomic` de tu distribución. [Notas de Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
 3. Edita [`src/config.ts`](../src/config.ts) para personalizar el blog y ejecuta `pnpm dev`.
 4. Ejecuta `pnpm new-post <nombre-de-archivo>` y edita la entrada Markdown en `src/content/posts/`.
-5. Define `site` en [`astro.config.mjs`](../astro.config.mjs) con la URL de producción. Si publicas bajo una ruta como `/journal/`, configura también `base`. Ejecuta `pnpm build` y publica `dist/` en un alojamiento estático. [Guía de despliegue de Astro](https://docs.astro.build/en/guides/deploy/)
+5. Configura la variable de entorno de compilación `SITE_URL` con la URL de producción. Si publicas bajo una ruta como `/journal/`, configura `base` en [`astro.config.mjs`](../astro.config.mjs). Ejecuta `pnpm build` y publica `dist/` en un alojamiento estático. [Guía de despliegue de Astro](https://docs.astro.build/en/guides/deploy/)
 
 Para probar la búsqueda de Pagefind en local, ejecuta `pnpm build` y luego `pnpm preview`.
 

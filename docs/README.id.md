@@ -34,7 +34,7 @@ Templat blog statis berbasis [Fuwari](https://github.com/saicaca/fuwari) yang di
    - Biner resmi Node.js untuk Linux mungkin memerlukan paket `libatomic` dari distribusi yang kamu gunakan. [Catatan rilis Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
 3. Edit [`src/config.ts`](../src/config.ts) untuk menyesuaikan blog, lalu jalankan `pnpm dev`.
 4. Jalankan `pnpm new-post <nama-file>` untuk membuat postingan Markdown, lalu edit di `src/content/posts/`.
-5. Isi `site` di [`astro.config.mjs`](../astro.config.mjs) dengan URL produksi. Jika situs dipublikasikan di subpath seperti `/journal/`, atur `base` juga. Jalankan `pnpm build` dan publikasikan `dist/` ke hosting statis. [Panduan deployment Astro](https://docs.astro.build/en/guides/deploy/)
+5. Atur variabel lingkungan build `SITE_URL` ke URL produksi. Jika situs dipublikasikan di subpath seperti `/journal/`, atur `base` di [`astro.config.mjs`](../astro.config.mjs). Jalankan `pnpm build` dan publikasikan `dist/` ke hosting statis. [Panduan deployment Astro](https://docs.astro.build/en/guides/deploy/)
 
 Untuk mencoba pencarian Pagefind secara lokal, jalankan `pnpm build` lalu `pnpm preview`.
 

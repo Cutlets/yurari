@@ -25,7 +25,7 @@
    - ไบนารี Node.js สำหรับ Linux จากโครงการ Node.js อาจต้องใช้แพ็กเกจ `libatomic` จากดิสทริบิวชันที่ใช้อยู่ [บันทึกการเผยแพร่ Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
 3. ปรับแต่งบล็อกใน [`src/config.ts`](../src/config.ts) แล้วรัน `pnpm dev`
 4. รัน `pnpm new-post <filename>` เพื่อสร้างโพสต์ Markdown แล้วแก้ไขไฟล์ใน `src/content/posts/`
-5. ตั้งค่า `site` ใน [`astro.config.mjs`](../astro.config.mjs) ให้เป็น URL ของเว็บไซต์จริง หากเผยแพร่ในเส้นทางย่อย เช่น `/journal/` ให้ตั้งค่า `base` ด้วย รัน `pnpm build` แล้วอัปโหลด `dist/` ไปยังโฮสต์แบบสแตติก [คู่มือการเผยแพร่ Astro](https://docs.astro.build/en/guides/deploy/)
+5. ตั้งค่าตัวแปรสภาพแวดล้อม `SITE_URL` ตอนบิลด์ให้เป็น URL ของเว็บไซต์จริง หากเผยแพร่ในเส้นทางย่อย เช่น `/journal/` ให้กำหนดเส้นทางนั้นใน `base` ของ [`astro.config.mjs`](../astro.config.mjs) รัน `pnpm build` แล้วอัปโหลด `dist/` ไปยังโฮสต์แบบสแตติก [คู่มือการเผยแพร่ Astro](https://docs.astro.build/en/guides/deploy/)
 
 หากต้องการลองค้นหาด้วย Pagefind ในเครื่อง ให้รัน `pnpm build` แล้วตามด้วย `pnpm preview`
 

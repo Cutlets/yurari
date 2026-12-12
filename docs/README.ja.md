@@ -25,7 +25,7 @@
    - Linux 向け公式バイナリには、ディストリビューションの `libatomic` パッケージが必要な場合があります。[Node.js 26 LTS のリリースノート](https://nodejs.org/en/blog/release/v26.13.0)
 3. [`src/config.ts`](../src/config.ts) でブログ設定を変更し、`pnpm dev` を実行します。
 4. `pnpm new-post <filename>` で Markdown 記事を作成し、`src/content/posts/` 内のファイルを編集します。
-5. [`astro.config.mjs`](../astro.config.mjs) の `site` に公開 URL を指定します。`/journal/` のようなサブパスで公開する場合は、`base` も設定します。`pnpm build` を実行し、`dist/` を静的ホスティングに公開します。[Astro のデプロイガイド](https://docs.astro.build/ja/guides/deploy/)
+5. ビルド時の環境変数 `SITE_URL` に公開 URL を指定します。`/journal/` のようなサブパスで公開する場合は、[`astro.config.mjs`](../astro.config.mjs) の `base` にそのパスを設定します。`pnpm build` を実行し、`dist/` を静的ホスティングに公開します。[Astro のデプロイガイド](https://docs.astro.build/ja/guides/deploy/)
 
 Pagefind の検索をローカルで試すには、`pnpm build` の後に `pnpm preview` を実行します。
 

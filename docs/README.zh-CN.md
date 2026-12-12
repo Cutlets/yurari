@@ -25,7 +25,7 @@
    - Linux 官方二进制文件可能需要发行版提供的 `libatomic` 软件包。[Node.js 26 LTS 发布说明](https://nodejs.org/en/blog/release/v26.13.0)
 3. 编辑 [`src/config.ts`](../src/config.ts) 自定义博客，然后执行 `pnpm dev`。
 4. 执行 `pnpm new-post <filename>` 创建 Markdown 文章，并在 `src/content/posts/` 中编辑。
-5. 在 [`astro.config.mjs`](../astro.config.mjs) 中将 `site` 设为正式站点的 URL。如果部署到 `/journal/` 等子路径，同时设置 `base`。执行 `pnpm build` 后，将 `dist/` 发布到静态托管服务。[Astro 部署指南](https://docs.astro.build/zh-cn/guides/deploy/)
+5. 将构建环境变量 `SITE_URL` 设为正式站点的 URL。如果部署到 `/journal/` 等子路径，请在 [`astro.config.mjs`](../astro.config.mjs) 中设置 `base`。执行 `pnpm build` 后，将 `dist/` 发布到静态托管服务。[Astro 部署指南](https://docs.astro.build/zh-cn/guides/deploy/)
 
 要在本地试用 Pagefind 搜索，请先运行 `pnpm build`，再运行 `pnpm preview`。
 

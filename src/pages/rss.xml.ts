@@ -3,7 +3,7 @@ import rss from "@astrojs/rss";
 import { getPostUrls, getSortedPosts } from "@utils/content-utils";
 import { rewritePostLinks } from "@utils/post-links";
 import { sanitizeRssContent } from "@utils/rss-content";
-import { getPostUrlBySlug } from "@utils/url-utils";
+import { getPostUrlBySlug, url } from "@utils/url-utils";
 import type { APIContext } from "astro";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { siteConfig } from "@/config";
@@ -11,7 +11,7 @@ import { siteConfig } from "@/config";
 export async function GET(context: APIContext): Promise<Response> {
 	const blog = await getSortedPosts();
 	const postUrls = getPostUrls(blog);
-	const site = context.site ?? "https://fuwari.vercel.app";
+	const site = new URL(url("/"), context.site ?? context.url);
 	const container = await AstroContainer.create();
 
 	return rss({
