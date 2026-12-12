@@ -2,7 +2,7 @@
 
 แม่แบบบล็อกแบบสแตติกที่ต่อยอดจาก [Fuwari](https://github.com/saicaca/fuwari) และสร้างด้วย [Astro](https://astro.build) ผ่านการทดสอบด้วย Node.js 26.15.0 LTS และ pnpm 12.29.0
 
-[ตัวอย่างเว็บไซต์ Fuwari ต้นฉบับ](https://fuwari.vercel.app)
+[ตัวอย่างเว็บไซต์ Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [ตัวอย่างเว็บไซต์ Fuwari ต้นฉบับ](https://fuwari.vercel.app)
 
 ![ภาพตัวอย่าง Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 

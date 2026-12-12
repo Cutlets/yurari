@@ -2,7 +2,7 @@
 
 Templat blog statis berbasis [Fuwari](https://github.com/saicaca/fuwari) yang dibangun dengan [Astro](https://astro.build). Telah diuji dengan Node.js 26.15.0 LTS dan pnpm 12.29.0.
 
-[Demo Fuwari asli](https://fuwari.vercel.app)
+[Demo Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [Demo Fuwari asli](https://fuwari.vercel.app)
 
 ![Pratinjau Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 

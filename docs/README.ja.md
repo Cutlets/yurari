@@ -2,7 +2,7 @@
 
 [Fuwari](https://github.com/saicaca/fuwari) をベースに [Astro](https://astro.build) で構築した静的ブログテンプレートです。Node.js 26.15.0 LTS と pnpm 12.29.0 で動作を確認しています。
 
-[元の Fuwari のデモ](https://fuwari.vercel.app)
+[Yurari のデモ (Cloudflare)](https://yurari-demo.dotguin.io/) · [元の Fuwari のデモ](https://fuwari.vercel.app)
 
 ![Fuwari のプレビュー](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 

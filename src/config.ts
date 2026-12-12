@@ -55,6 +55,7 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
+	avatar: "assets/images/demo-avatar.png",
 	name: siteConfig.title,
 	bio: "A static blog based on Fuwari.",
 	links: [
