@@ -6,7 +6,7 @@ A static blog template built with [Astro](https://astro.build) and based on [Fuw
 
 [**Yurari demo (Cloudflare)**](https://yurari-demo.dotguin.io/) · [**Upstream Fuwari demo**](https://fuwari.vercel.app)
 
-![Fuwari preview](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Yurari preview](docs/images/yurari-preview.png)
 
 🌏 README in
 [**中文**](docs/README.zh-CN.md) /

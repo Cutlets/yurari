@@ -6,7 +6,7 @@
 
 [**Yurari 데모 (Cloudflare)**](https://yurari-demo.dotguin.io/) · [**원본 Fuwari 데모**](https://fuwari.vercel.app)
 
-![Fuwari 미리보기](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Yurari 미리보기](images/yurari-preview.png)
 
 ## ✨ 특징
 

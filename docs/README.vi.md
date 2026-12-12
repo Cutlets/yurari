@@ -4,7 +4,7 @@ Mẫu blog tĩnh dựa trên [Fuwari](https://github.com/saicaca/fuwari) và đ�
 
 [Bản demo Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [Bản demo Fuwari gốc](https://fuwari.vercel.app)
 
-![Hình ảnh xem trước của Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Hình ảnh xem trước của Yurari](images/yurari-preview.png)
 
 ## ✨ Tính năng
 

@@ -4,7 +4,7 @@
 
 [ตัวอย่างเว็บไซต์ Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [ตัวอย่างเว็บไซต์ Fuwari ต้นฉบับ](https://fuwari.vercel.app)
 
-![ภาพตัวอย่าง Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![ภาพตัวอย่าง Yurari](images/yurari-preview.png)
 
 ## ✨ คุณสมบัติ
 
