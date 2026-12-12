@@ -31,6 +31,30 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 5. **Astro 7로 올린다.** Vite 8과 Svelte 어댑터의 지원 범위를 맞춘다. Yurari는 읽기 시간, admonition, GitHub 카드, KaTeX에 remark/rehype 플러그인을 사용하므로 `@astrojs/markdown-remark`와 `unified()`를 명시해 기존 변환을 검증한다. 대표 글에서 제목 앵커, 읽기 시간, 수식, 코드 강조가 렌더링되는지 확인한다. [Astro 7 Markdown 가이드](https://docs.astro.build/en/guides/upgrade-to/v7/#changed-s%C3%A4tteri-is-the-default-markdown-processor)
 6. **나머지 의존성과 도구를 정리한다.** `pnpm outdated` 목록을 검색·페이지 전환, Markdown·이미지, 개발 도구로 나눠 갱신한다. Pagefind는 빌드와 검색 클라이언트를 함께 확인하고, Swup은 페이지를 왕복한 후 검색과 테마 전환을 확인한다. pnpm은 별도 커밋에서 `packageManager`와 잠금 파일을 갱신하고 깨끗한 설치에서 Sharp와 Pagefind 바이너리 실행을 확인한다. 보류한 패키지에는 막힌 peer 범위와 재검토 조건을 남긴다.
 
+## 사용자 동작에 영향을 주는 버그와 개선
+
+2026-12-12에 Fuwari의 이슈·PR을 Yurari `934c019`의 소스와 빌드 산출물에 대조했다. 아래에 인용한 PR은 모두 미병합 상태다. 재현용 글과 설정은 임시 복사본에만 추가했다. 단계 번호는 위의 실행 순서를 따른다.
+
+### 배포 전에 막아야 할 회귀
+
+- **공개 글 누락 · 1단계부터 검사.** 큰 이미지와 수식이 있는 글을 한꺼번에 배포할 때 일부 글의 HTML이 빠졌다는 보고가 있다. Yurari 기본 빌드에서는 공개 글 5개의 HTML과 RSS 항목 5개를 확인했다. 보고자가 추정한 메모리 부족은 확인되지 않았다. 컬렉션 이관 전에 공개 예정 URL 목록을 저장하고, 중첩 글·큰 이미지·수식·초안을 포함한 빌드에서 URL별로 HTML과 RSS 링크를 대조한다. 공개 글 하나라도 빠지거나 초안이 노출되면 배포를 중단한다. [이슈 #757](https://github.com/saicaca/fuwari/issues/757)
+- **전역 CSS 누락 · 3단계 Tailwind 교체 전 수정.** `ImageWrapper.astro`의 파일 탐색 범위만 이미지 확장자로 좁히자 빌드는 성공했지만 결과 CSS에서 `.card-base`, `.float-panel-closed`, `--radius-large` 선언이 사라졌다. 공통 레이아웃에서 CSS와 Stylus를 명시적으로 불러온 뒤 이미지 탐색 범위를 좁힌다. 깨끗한 빌드와 미리보기에서 카드·닫힌 메뉴·본문 링크·코드 복사 버튼·글 표지를 확인한다. 기존 #766의 파일 간 `@apply` 문제도 같은 변경에서 재검사한다. [이슈 #775](https://github.com/saicaca/fuwari/issues/775) · [PR #783](https://github.com/saicaca/fuwari/pull/783)
+- **재방문자의 검색 중단 · 6단계 Pagefind 교체 전 수정.** `Navbar.astro`는 고정 경로 `/pagefind/pagefind.js`를 읽는다. 업스트림에서는 브라우저에 남은 구버전 런타임과 새 색인이 섞이면 검색 결과가 나오지 않았다. 빌드 출력과 로더·워커·색인 경로를 설치된 Pagefind 버전에서 함께 파생한다. 이전 빌드에서 검색한 브라우저의 캐시를 유지한 채 새 빌드를 제공하고, 루트와 하위 경로 배포 양쪽에서 글을 검색해 열 수 있어야 한다. Yurari에서는 고정 경로를 확인했고 두 배포 간 캐시 시험은 이 단계에서 수행한다. [이슈 #774](https://github.com/saicaca/fuwari/issues/774) · [PR #785](https://github.com/saicaca/fuwari/pull/785)
+
+### 기능별 수정과 통과 기준
+
+| 시점 | 확인한 동작 | 작업과 통과 기준 |
+| --- | --- | --- |
+| 2단계 · 글 사이의 링크 | 테스트 글의 `./markdown.md#overview`가 HTML에 그대로 남아 브라우저가 현재 글 아래의 존재하지 않는 파일을 가리킨다. | 상대 Markdown 링크를 컬렉션의 실제 공개 URL로 변환한다. 같은 폴더와 중첩 `index.md` 대상, 쿼리·앵커, 하위 경로 배포를 검사한다. 외부 링크와 같은 페이지 앵커도 기존 목적지로 이동해야 한다. [이슈 #744](https://github.com/saicaca/fuwari/issues/744) · [PR #784](https://github.com/saicaca/fuwari/pull/784) |
+| 2단계 · 누락된 표지 이미지 | 없는 표지를 지정하면 경로를 로그에 남긴 뒤 `await file()`을 호출해 빌드가 `file is not a function`으로 끝났다. | 이미지 조회에 실패한 지점에서 글과 누락 경로를 식별할 수 있는 오류로 종료한다. 표지를 생략한 글은 빌드되고, 잘못된 경로를 고친 글은 표지가 표시돼야 한다. [이슈 #788](https://github.com/saicaca/fuwari/issues/788) · [PR #789](https://github.com/saicaca/fuwari/pull/789) |
+| 3단계 · 키보드 탐색 | 닫힌 메뉴를 투명하게 하고 포인터 입력을 끄는 CSS가 Yurari에도 있다. 업스트림은 데스크톱과 모바일에서 Tab 초점이 보이지 않는 컨트롤로 이동하는 것을 확인했다. | 닫힌 패널을 `inert`로 처리하고 버튼의 열림 상태를 동기화한다. 두 화면 폭에서 Tab이 닫힌 패널을 건너뛰고, 열린 패널의 항목에 접근하며, Escape로 닫으면 초점이 버튼으로 돌아와야 한다. Swup으로 글을 왕복한 뒤 반복한다. [이슈 #777](https://github.com/saicaca/fuwari/issues/777) · [PR #782](https://github.com/saicaca/fuwari/pull/782) |
+| 5단계 · Markdown 경고문 | 테스트 글에서 `[!IMPORTANT]`가 WARNING으로 표시되고 `[!CAUTION]`은 제목 없는 `<danger>`로 출력됐다. | GitHub 경고문 다섯 종류를 각각 대응하는 directive에 연결한다. Astro 7 전환 전후에 NOTE·TIP·IMPORTANT·WARNING·CAUTION의 제목과 클래스, 기존 `:::note`의 사용자 정의 제목을 비교한다. [이슈 #742](https://github.com/saicaca/fuwari/issues/742) · [PR #746](https://github.com/saicaca/fuwari/pull/746) |
+
+### 렌더링 개선
+
+- **RSS 본문 · 5단계 Markdown 처리기 확정 후.** 사이트와 RSS가 각각 Astro와 `markdown-it`으로 같은 글을 렌더링한다. 현재 `markdown-extended` 글의 RSS 본문에는 `:::note`와 `::github`가 원문 그대로 보인다. Astro가 렌더링한 본문을 피드에서 재사용하고 기존 HTML 정제를 유지한다. 피드 리더에서 경고문 본문·코드·링크가 읽히고, 루트와 하위 경로 배포에서 상대 이미지와 링크가 올바른 절대 URL로 풀리며, RSS가 유효한 XML이어야 한다. [이슈 #426](https://github.com/saicaca/fuwari/issues/426) · [PR #712](https://github.com/saicaca/fuwari/pull/712)
+- **수식 없는 페이지의 로딩 비용 · 5단계 이후.** 공통 레이아웃에서 KaTeX CSS를 불러와 홈과 `video` 글도 KaTeX 폰트 정의가 든 스타일시트를 참조한다. 렌더링된 콘텐츠에 수식이 있는 페이지에서만 수식 스타일을 로드하도록 개선한다. 홈·일반 글·수식 글의 CSS 요청과 전송량을 같은 조건에서 비교하고, 일반 글에서 수식 글로 Swup 이동한 뒤에도 인라인·블록 수식이 정상 표시되는지 확인한다. [PR #778](https://github.com/saicaca/fuwari/pull/778)
+
 ## 단계별 통과 기준과 복구
 
 - 깨끗한 체크아웃에서 `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build`가 통과해야 한다. `pnpm build`에는 Pagefind 색인이 포함된다. 검사만 할 때는 파일을 수정하는 `pnpm lint` 대신 `pnpm exec biome ci ./src`의 진단을 기준선과 비교한다.
