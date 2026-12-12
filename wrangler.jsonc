@@ -1,5 +1,5 @@
 {
-	"name": "yurari",
+	"name": "yurari-demo",
 	"compatibility_date": "2026-12-12",
 	"build": {
 		"command": "SITE_URL=https://yurari-demo.dotguin.io pnpm run build"
