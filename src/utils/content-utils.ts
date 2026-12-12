@@ -1,7 +1,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { getCategoryUrl } from "@utils/url-utils.ts";
+import { getCategoryUrl, getPostUrlBySlug } from "@utils/url-utils.ts";
 
 export async function getSortedPosts() {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
@@ -13,6 +13,14 @@ export async function getSortedPosts() {
 			b.data.published.getTime() - a.data.published.getTime() ||
 			a.id.localeCompare(b.id),
 	);
+}
+
+export function getPostUrls(posts: readonly CollectionEntry<"posts">[]) {
+	const urls = new Map<string, string>();
+	for (const post of posts) {
+		if (post.filePath) urls.set(post.filePath, getPostUrlBySlug(post.id));
+	}
+	return urls;
 }
 export type PostForList = {
 	slug: string;

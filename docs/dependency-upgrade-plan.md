@@ -9,8 +9,8 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 | 구성 요소 | 현재 | 업그레이드 후보와 제약 |
 | --- | --- | --- |
 | Node.js / pnpm | Node 22.24.0 / pnpm 9.14.4 | pnpm 12.29.0은 잠금 파일과 설치 스크립트 정책을 별도 변경에서 검증한다. |
-| Astro / Svelte | Astro 6.4.8, Vite 7.3.8, 어댑터 8.1.2, Svelte 5.60.2 | Astro 7.5.1과 `@astrojs/svelte` 9.1.7을 후보로 둔다. 어댑터 9.1.7은 Astro 7과 Svelte 5.43.6 이상(5.x)을 요구한다. |
-| RSS / 사이트맵 | `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8 | Astro 7 전환 후 생성된 XML과 게시물 URL을 다시 대조한다. |
+| Astro / Svelte | Astro 7.5.1, Vite 8.4.2, 어댑터 9.1.7, Svelte 5.60.2 | Astro와 어댑터는 Node 22.23.4 이상을 요구한다. 현재 Node 22.24.0에서 호환성을 확인했다. |
+| RSS / 사이트맵 | `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8 | 기본 및 하위 경로에서 생성된 XML과 게시물 URL을 대조했다. |
 | Tailwind CSS / Vite 플러그인 | Tailwind 4.3.5, `@tailwindcss/vite` 4.3.5 | Astro 메이저 버전을 올릴 때 Vite 플러그인 호환성을 다시 확인한다. |
 | Markdown / 검색 / 전환 | Expressive Code 0.44.4, Pagefind 1.4.0, `@swup/astro` 1.7.0 | Pagefind 1.6.0과 Swup 통합 1.8.0을 후보로 둔다. Astro 7에서 Markdown 처리기와 Expressive Code 플러그인 동작을 다시 확인한다. |
 | 타입 검사 / 포맷터 | TypeScript 5.9.3, `@astrojs/check` 0.9.12, Biome 2.2.5 | 우선 TypeScript 5.9.3을 유지한다. 검사기 0.9.12와 Svelte 어댑터 9.1.7은 TypeScript 6까지 지원한다. Biome 2.6.10과 설정 스키마는 별도로 검증한다. |
@@ -56,7 +56,7 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - **RSS 본문 · 5단계 Markdown 처리기 확정 후.** 사이트와 RSS가 각각 Astro와 `markdown-it`으로 같은 글을 렌더링한다. 현재 `markdown-extended` 글의 RSS 본문에는 `:::note`와 `::github`가 원문 그대로 보인다. Astro가 렌더링한 본문을 피드에서 재사용하고 기존 HTML 정제를 유지한다. 피드 리더에서 경고문 본문·코드·링크가 읽히고, 루트와 하위 경로 배포에서 상대 이미지와 링크가 올바른 절대 URL로 풀리며, RSS가 유효한 XML이어야 한다. [이슈 #426](https://github.com/saicaca/fuwari/issues/426) · [PR #712](https://github.com/saicaca/fuwari/pull/712)
 - **수식 없는 페이지의 로딩 비용 · 5단계 이후.** 공통 레이아웃에서 KaTeX CSS를 불러와 홈과 `video` 글도 KaTeX 폰트 정의가 든 스타일시트를 참조한다. 렌더링된 콘텐츠에 수식이 있는 페이지에서만 수식 스타일을 로드하도록 개선한다. 홈·일반 글·수식 글의 CSS 요청과 전송량을 같은 조건에서 비교하고, 일반 글에서 수식 글로 Swup 이동한 뒤에도 인라인·블록 수식이 정상 표시되는지 확인한다. [PR #778](https://github.com/saicaca/fuwari/pull/778)
 
-## 1–4단계 실행 결과
+## 1–5단계 실행 결과
 
 - **1단계 완료.** `.nvmrc`에 Node 22.24.0을 고정했다. Svelte 어댑터 7.2.3에서 테마 버튼과 아카이브 props를 정리해 `pnpm check`의 오류·경고·힌트를 모두 해소했다.
 - **2단계 완료.** `posts`와 `spec`을 Content Layer로 이관했다. 이관 전후 정적 페이지 8개, 공개 글 5개, RSS 항목 5개, Pagefind 색인 6개를 대조했다. 공개 글 경로는 `/posts/expressive-code/`, `/posts/guide/`, `/posts/markdown-extended/`, `/posts/markdown/`, `/posts/video/`이며 RSS와 사이트맵도 일치했다.
@@ -66,6 +66,9 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - **4단계 완료.** Astro 6.4.8과 호환되는 Svelte, RSS, 사이트맵, Expressive Code를 설치했다. 기존 `astro-icon` 1.1.5와 `@swup/astro` 1.7.0의 동작도 확인했다. Astro 6.4에서 지원을 중단하기로 한 Markdown 플러그인 옵션은 `@astrojs/markdown-remark` 7.2.0의 `unified()` 설정으로 옮겼다. [Astro 6.4 릴리스](https://astro.build/blog/astro-640/)
 - 두 개의 깨끗한 체크아웃에서 잠금 파일로 설치하며 peer 검사를 통과했다. 기본 빌드의 정적 페이지 8개와 Pagefind 색인 6페이지를 확인했고 RSS·사이트맵·`robots.txt`도 이전 산출물과 일치했다. `/journal/`에서는 테스트 글을 포함한 공개 글 7개의 주소를 RSS·사이트맵과 대조했고 `robots.txt`가 하위 경로의 사이트맵을 가리키도록 수정했다. Vite는 Zod 4.6.7의 `@__PURE__` 주석 두 곳을 제거한다는 경고를 냈으며 두 빌드 모두 완료됐다.
 - 기본 주소와 `/journal/`을 Chromium의 데스크톱·모바일 화면에서 열어 Svelte 메뉴와 테마, 아카이브 필터, Pagefind 검색과 Swup 이동을 확인했다. Expressive Code의 줄 번호, 코드 접기, 언어 배지와 복사 버튼도 실제로 동작했다.
+- **5단계 완료.** Astro 7.5.1, Vite 8.4.2, Svelte 어댑터 9.1.7, Tailwind Vite 플러그인 4.3.5 조합을 확인했다. Markdown은 `@astrojs/markdown-remark` 7.4.0의 `unified()`를 사용하며 GitHub 경고문 다섯 종류와 기존 directive 제목이 표시된다. [Astro 7 전환 가이드](https://docs.astro.build/en/guides/upgrade-to/v7/)
+- RSS 본문은 Astro Container로 렌더링한 HTML을 정제해 사용한다. 하위 경로의 글 링크와 최적화된 본문 이미지가 절대 URL로 바뀌고, 경고문·코드·MathML이 피드에 포함되는 것을 확인했다. 잠금 파일 설치, peer 검사, 타입 검사 및 기본·하위 경로 빌드가 통과했다.
+- 렌더링된 수식이 있는 글과 소개 페이지에서만 KaTeX 스타일을 요청한다. 기본 홈이 참조하는 CSS 총량은 압축 전 기준 약 29 kB 줄었다. Chromium의 데스크톱·모바일에서 Swup으로 수식이 있는 글에 들어갔다가 홈으로 돌아올 때 KaTeX 스타일이 추가·제거되는 것과 수식 폰트 로딩을 확인했다.
 
 ## 단계별 통과 기준과 복구
 

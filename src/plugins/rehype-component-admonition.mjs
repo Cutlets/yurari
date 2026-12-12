@@ -23,11 +23,10 @@ export function AdmonitionComponent(properties, children, type) {
 		label = children[0]; // The first child is the label
 		// biome-ignore lint/style/noParameterAssign: <check later>
 		children = children.slice(1);
-		label.tagName = "div"; // Change the tag <p> to <div>
 	}
 
 	return h("blockquote", { class: `admonition bdm-${type}` }, [
-		h("span", { class: "bdm-title" }, label ? label : type.toUpperCase()),
+		h("span", { class: "bdm-title" }, label?.children ?? type.toUpperCase()),
 		...children,
 	]);
 }
