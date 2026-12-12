@@ -90,9 +90,14 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - Node 22.24.0과 pnpm 12.29.0으로 두 검증 복사본의 잠금 파일 설치, peer 검사, `pnpm build`, `pnpm check`, Biome 검사를 통과했다. 기본 빌드에서 정적 페이지 8개, RSS 항목 5개, Pagefind 색인 6페이지를 확인했다. 하위 경로 검증에는 상대 링크·본문 이미지·경고문·수식이 있는 공개 테스트 글 두 개를 추가했다.
 - Chromium 데스크톱·모바일의 루트 및 `/journal/` 미리보기에서 Astro와 Svelte 아이콘, 메뉴 키보드 조작, 검색, Swup 이동, 코드 복사, GitHub 카드와 스포일러를 확인했다. 외부 아이콘 및 GitHub 응답은 테스트 데이터로 제공했다. RSS와 사이트맵의 글 경로를 대조했고, KaTeX는 수식이 있는 글·소개 페이지에서 스타일과 폰트가 로드되고 Swup으로 수식 없는 페이지를 열면 스타일이 제거됐다.
 - 새 잠금 파일에서 빠진 `@parcel/watcher`와 `esbuild`의 설치 스크립트 허용 항목을 제거했다. 별도 `pnpm type-check` 명령의 `--isolatedDeclarations` 진단 15건은 TypeScript 5.9 기준선과 일치했다.
+- 후속 작업에서 내보내는 상수, 함수, 콘텐츠 컬렉션에 명시적인 선언 타입을 추가해 진단 15건을 해소했다. `pnpm type-check`는 먼저 `astro sync`로 콘텐츠 타입을 생성한다. 새 체크아웃에서 단독 실행, `.d.ts` 생성과 프로덕션 빌드를 확인했다. Chromium 데스크톱·모바일의 루트와 `/journal/`에서 검색, 키보드 메뉴, 테마, Swup 이동, 코드 복사와 수식 렌더링을 다시 검증했다.
+
+### Peer 의존성 확인
+
+`peerDependencies`에 선언된 호스트 패키지의 허용 버전과 잠금 파일에서 실제로 선택된 버전을 대조한다. 현재 TypeScript 6.0.3 조합은 `pnpm peers check`를 통과한다. 임시 복사본의 TypeScript만 7.0.2로 바꾸고 `pnpm install --lockfile-only --strict-peer-dependencies`를 실행하면 Astro 검사기와 Svelte 어댑터, Volar, `svelte2tsx`의 TypeScript 범위를 벗어나 `ERR_PNPM_PEER_DEP_ISSUES`로 실패한다. 변경 없이 잠금 파일에서 설치할 때는 의존성 해석을 건너뛸 수 있으므로 `pnpm peers check`를 따로 실행한다. [pnpm peer 설정](https://pnpm.io/settings/peer-dependencies#strictpeerdependencies)
 
 ## 단계별 통과 기준과 복구
 
-- 깨끗한 체크아웃에서 `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build`가 통과해야 한다. `pnpm build`에는 Pagefind 색인이 포함된다. 검사만 할 때는 파일을 수정하는 `pnpm lint` 대신 `pnpm exec biome ci ./src`의 진단을 기준선과 비교한다.
+- 깨끗한 체크아웃에서 `pnpm install --frozen-lockfile`, `pnpm peers check`, `pnpm type-check`, `pnpm check`, `pnpm build`가 통과해야 한다. `pnpm build`에는 Pagefind 색인이 포함된다. 검사만 할 때는 파일을 수정하는 `pnpm lint` 대신 `pnpm exec biome ci ./src`의 진단을 기준선과 비교한다.
 - `pnpm preview`로 홈, 소개, 아카이브, 기존 글 경로와 표지 이미지를 연다. RSS의 글 링크와 사이트맵을 기준선과 대조한다. `Simple Guides for Fuwari`를 검색해 해당 글로 이동하고, `Draft Example`은 프로덕션 목록·RSS·검색에서 제외되는지 확인한다.
 - 실패하면 해당 단계의 코드·설정·잠금 파일을 한 커밋 단위로 되돌린 뒤 같은 Node와 pnpm으로 설치·빌드를 반복한다. 다음 단계에는 통과한 조합만 넘긴다.

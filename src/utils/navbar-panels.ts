@@ -10,7 +10,7 @@ function openPanels() {
 	);
 }
 
-export function setNavbarPanelOpen(panel: HTMLElement, open: boolean) {
+export function setNavbarPanelOpen(panel: HTMLElement, open: boolean): void {
 	panel.inert = !open;
 	panel.classList.toggle("float-panel-closed", !open);
 	for (const control of controlsFor(panel)) {
@@ -20,7 +20,7 @@ export function setNavbarPanelOpen(panel: HTMLElement, open: boolean) {
 	}
 }
 
-export function closeNavbarPanels(target?: Node) {
+export function closeNavbarPanels(target?: Node): void {
 	for (const panel of openPanels()) {
 		if (
 			target &&
@@ -35,7 +35,7 @@ export function closeNavbarPanels(target?: Node) {
 	}
 }
 
-export function dismissNavbarPanel(event: KeyboardEvent) {
+export function dismissNavbarPanel(event: KeyboardEvent): void {
 	if (event.key !== "Escape" || event.defaultPrevented) return;
 
 	const panels = Array.from(openPanels());

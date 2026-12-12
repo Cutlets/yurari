@@ -3,7 +3,7 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl, getPostUrlBySlug } from "@utils/url-utils.ts";
 
-export async function getSortedPosts() {
+export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
@@ -15,7 +15,9 @@ export async function getSortedPosts() {
 	);
 }
 
-export function getPostUrls(posts: readonly CollectionEntry<"posts">[]) {
+export function getPostUrls(
+	posts: readonly CollectionEntry<"posts">[],
+): Map<string, string> {
 	const urls = new Map<string, string>();
 	for (const post of posts) {
 		if (post.filePath) urls.set(post.filePath, getPostUrlBySlug(post.id));

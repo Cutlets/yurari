@@ -8,7 +8,7 @@ import type { APIContext } from "astro";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { siteConfig } from "@/config";
 
-export async function GET(context: APIContext) {
+export async function GET(context: APIContext): Promise<Response> {
 	const blog = await getSortedPosts();
 	const postUrls = getPostUrls(blog);
 	const site = context.site ?? "https://fuwari.vercel.app";
