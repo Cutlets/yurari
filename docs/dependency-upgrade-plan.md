@@ -96,6 +96,12 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 
 `peerDependencies`에 선언된 호스트 패키지의 허용 버전과 잠금 파일에서 실제로 선택된 버전을 대조한다. 현재 TypeScript 6.0.3 조합은 `pnpm peers check`를 통과한다. 임시 복사본의 TypeScript만 7.0.2로 바꾸고 `pnpm install --lockfile-only --strict-peer-dependencies`를 실행하면 Astro 검사기와 Svelte 어댑터, Volar, `svelte2tsx`의 TypeScript 범위를 벗어나 `ERR_PNPM_PEER_DEP_ISSUES`로 실패한다. 변경 없이 잠금 파일에서 설치할 때는 의존성 해석을 건너뛸 수 있으므로 `pnpm peers check`를 따로 실행한다. [pnpm peer 설정](https://pnpm.io/settings/peer-dependencies#strictpeerdependencies)
 
+### 2026-12-12 안정판 재점검
+
+- TypeScript는 6.x 최신 안정판인 6.0.3으로 유지했다. 나머지 직접 의존성 47개와 pnpm 12.29.0은 npm 최신 안정판과 일치했다.
+- 잠금 파일에서 상위 패키지의 허용 범위에 해당하는 간접 의존성을 갱신했다. Babel 코어 7.29.17, Terser 5.51.4, Swup 접근성 플러그인 5.3.0, Markdown 파서 `micromark` 4.0.3 등이 포함된다. TypeScript와 Node 타입은 해석 대상에서 제외했다. Vite 8.4.2의 Rolldown 범위 `~1.4.0`에 맞춰 1.4.0을 사용한다. [pnpm update](https://pnpm.io/cli/update)
+- Node 22.24.0에서 잠금 파일 설치, peer 검사, `pnpm type-check`, `pnpm check`, Biome, `pnpm build`를 통과했다. Chromium 데스크톱·모바일의 루트와 `/journal/`에서 검색과 초안 제외, Swup 전환 후 키보드 초점, Markdown·KaTeX 렌더링을 확인했다. RSS와 사이트맵의 글 주소 및 Pagefind 색인 페이지 수를 이전 빌드와 대조했다.
+
 ## 단계별 통과 기준과 복구
 
 - 깨끗한 체크아웃에서 `pnpm install --frozen-lockfile`, `pnpm peers check`, `pnpm type-check`, `pnpm check`, `pnpm build`가 통과해야 한다. `pnpm build`에는 Pagefind 색인이 포함된다. 검사만 할 때는 파일을 수정하는 `pnpm lint` 대신 `pnpm exec biome ci ./src`의 진단을 기준선과 비교한다.
