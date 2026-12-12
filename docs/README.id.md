@@ -4,7 +4,7 @@ Templat blog statis berbasis [Fuwari](https://github.com/saicaca/fuwari) yang di
 
 [Demo Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [Demo Fuwari asli](https://fuwari.vercel.app)
 
-![Pratinjau Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Pratinjau Yurari](images/yurari-preview.png)
 
 🌏 README dalam
 [**中文**](README.zh-CN.md) /

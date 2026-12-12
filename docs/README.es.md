@@ -4,7 +4,7 @@ Una plantilla de blog estático basada en [Fuwari](https://github.com/saicaca/fu
 
 [Demo de Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [Demo de Fuwari](https://fuwari.vercel.app)
 
-![Vista previa de Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Vista previa de Yurari](images/yurari-preview.png)
 
 ## ✨ Características
 

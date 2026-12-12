@@ -4,7 +4,7 @@
 
 [Yurari 演示 (Cloudflare)](https://yurari-demo.dotguin.io/) · [原版 Fuwari 演示](https://fuwari.vercel.app)
 
-![Fuwari 预览](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Yurari 预览](images/yurari-preview.png)
 
 ## ✨ 功能特性
 
