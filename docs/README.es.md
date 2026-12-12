@@ -1,10 +1,10 @@
-# 🍥Fuwari
+# Yurari
 
-Un tema estático para blogs construido con [Astro](https://astro.build).
+Una plantilla de blog estático basada en [Fuwari](https://github.com/saicaca/fuwari) y construida con [Astro](https://astro.build). Probada con Node.js 26.15.0 LTS y pnpm 12.29.0.
 
-[**🖥️ Demostración en Vivo (Vercel)**](https://fuwari.vercel.app)
+[Demo de Fuwari](https://fuwari.vercel.app)
 
-![Imagen de Vista Previa](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Vista previa de Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
 ## ✨ Características
 
@@ -13,48 +13,21 @@ Un tema estático para blogs construido con [Astro](https://astro.build).
 - [x] Modo claro / oscuro
 - [x] Colores del tema y banner personalizables
 - [x] Diseño responsivo
-- [ ] Comentarios
-- [x] Buscador
+- [x] Búsqueda con [Pagefind](https://pagefind.app/)
+- [x] [Extensiones de Markdown](../src/content/posts/markdown-extended.md)
 - [x] TOC (Tabla de Contenidos)
+- [x] Fuente RSS
 
-## 👀 requiere
+## 🚀 Primeros pasos
 
-- Node.js <= 22
-- pnpm <= 9
+1. Clona [Yurari](https://github.com/Cutlets/yurari) y abre el directorio del repositorio.
+2. Usa la versión de Node.js indicada en [`.nvmrc`](../.nvmrc). Si necesitas pnpm, instálalo con `npm install -g pnpm@12.29.0`. Ejecuta `pnpm install --frozen-lockfile`.
+   - El binario oficial de Node.js para Linux puede requerir el paquete `libatomic` de tu distribución. [Notas de Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
+3. Edita [`src/config.ts`](../src/config.ts) para personalizar el blog y ejecuta `pnpm dev`.
+4. Ejecuta `pnpm new-post <nombre-de-archivo>` y edita la entrada Markdown en `src/content/posts/`.
+5. Define `site` en [`astro.config.mjs`](../astro.config.mjs) con la URL de producción. Si publicas bajo una ruta como `/journal/`, configura también `base`. Ejecuta `pnpm build` y publica `dist/` en un alojamiento estático. [Guía de despliegue de Astro](https://docs.astro.build/en/guides/deploy/)
 
-## 🚀 Cómo Usar 1
-
-Inicializa el proyecto localmente usando [create-fuwari](https://github.com/L4Ph/create-fuwari).
-
-```sh
-# npm
-npm create fuwari@latest.
-
-# yarn
-yarn create fuwari.
-
-# pnpm
-pnpm create fuwari@latest
-
-# bun
-bun create fuwari@latest
-
-# deno
-deno run -A npm:create-fuwari@latest
-```
-
-1. Edita el archivo de configuración `src/config.ts` para personalizar tu blog.
-2. Ejecuta `pnpm new-post <nombre-de-archivo>` para crear una nueva entrada y edítala en `src/content/posts/`.
-3. Despliega tu blog en Vercel, Netlify, GitHub Pages, etc., siguiendo [las guías](https://docs.astro.build/en/guides/deploy/). Necesitas editar la configuración del sitio en `astro.config.mjs` antes del despliegue.
-
-## 🚀 Cómo Usar 2
-
-1. [Genera un nuevo repositorio](https://github.com/saicaca/fuwari/generate) desde esta plantilla o haz un fork de este repositorio.
-2. Para editar tu blog localmente, clona tu repositorio, ejecuta `pnpm install` y `pnpm add sharp` para instalar las dependencias.
-   - Instala [pnpm](https://pnpm.io) `npm install -g pnpm` si aún no lo tienes.
-3. Edita el archivo de configuración `src/config.ts` para personalizar tu blog.
-4. Ejecuta `pnpm new-post <nombre-de-archivo>` para crear una nueva entrada y edítala en `src/content/posts/`.
-5. Despliega tu blog en Vercel, Netlify, GitHub Pages, etc., siguiendo [las guías](https://docs.astro.build/en/guides/deploy/). Necesitas editar la configuración del sitio en `astro.config.mjs` antes del despliegue.
+Para probar la búsqueda de Pagefind en local, ejecuta `pnpm build` y luego `pnpm preview`.
 
 ## ⚙️ Cabecera de las Entradas
 
@@ -63,12 +36,14 @@ deno run -A npm:create-fuwari@latest
 title: Mi Primer Post en el Blog
 published: 2023-09-09
 description: Esta es la primera entrada de mi nuevo blog con Astro.
-image: /images/cover.jpg
+image: ./cover.jpg
 tags: [Foo, Bar]
 category: Front-end
 draft: false
 ---
 ```
+
+Coloca `cover.jpg` junto al archivo Markdown. Puedes omitir `image` si la entrada no lleva portada.
 
 ## 🧞 Comandos
 
@@ -76,10 +51,12 @@ Todos los comandos se ejecutan desde la raíz del proyecto, desde una terminal:
 
 | Comando                             | Acción                                            |
 |:------------------------------------|:--------------------------------------------------|
-| `pnpm install` y `pnpm add sharp`   | Instala las dependencias                          |
+| `pnpm install --frozen-lockfile` | Instala las dependencias del archivo de bloqueo. |
 | `pnpm dev`                          | Inicia el servidor de desarrollo local en `localhost:4321` |
-| `pnpm build`                        | Compila tu web para producción en `./dist/`     |
+| `pnpm build` | Genera el sitio estático y el índice de Pagefind en `dist/`. |
 | `pnpm preview`                      | Previsualiza la web localmente, antes del despliegue |
+| `pnpm check` | Ejecuta los diagnósticos de Astro. |
+| `pnpm type-check` | Genera los tipos de Astro y comprueba las declaraciones TypeScript. |
 | `pnpm new-post <nombre-de-archivo>` | Crea una nueva entrada                            |
 | `pnpm astro ...`                    | Ejecuta comandos CLI como `astro add`, `astro check` |
 | `pnpm astro --help`                 | Obtén ayuda para usar el CLI de Astro             |

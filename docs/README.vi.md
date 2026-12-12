@@ -1,10 +1,10 @@
-# 🍥Fuwari  
+# Yurari
 
-Một mẫu blog tĩnh được xây bằng [Astro](https://astro.build).
+Mẫu blog tĩnh dựa trên [Fuwari](https://github.com/saicaca/fuwari) và được xây dựng bằng [Astro](https://astro.build). Đã kiểm tra với Node.js 26.15.0 LTS và pnpm 12.29.0.
 
-[**🖥️ Xem bản dùng thử (Vercel)**](https://fuwari.vercel.app)
+[Bản demo Fuwari gốc](https://fuwari.vercel.app)
 
-![Hình ảnh xem trước](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Hình ảnh xem trước của Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
 ## ✨ Tính năng
 
@@ -14,27 +14,20 @@ Một mẫu blog tĩnh được xây bằng [Astro](https://astro.build).
 - [x] Màu sắc và biểu ngữ có thể tùy chỉnh được
 - [x] Thiết kế nhanh nhạy
 - [x] Có chức năng tìm kiếm với [Pagefind](https://pagefind.app/)
-- [x] [Có các tính năng mở rộng của Markdown](https://github.com/saicaca/fuwari?tab=readme-ov-file#-markdown-extended-syntax)
+- [x] [Có các tính năng mở rộng của Markdown](../src/content/posts/markdown-extended.md)
 - [x] Có mục lục
 - [x] Nguồn cấp dữ liệu RSS
 
 ## 🚀 Bắt đầu
 
-1. Tạo kho lưu trữ blog của bạn:
-    - [Tạo một kho lưu trữ mới](https://github.com/saicaca/fuwari/generate) từ mẫu này hoặc fork kho lưu trữ này.
-    - Hoặc chạy một trong các lệnh sau:
-       ```sh
-       npm create fuwari@latest
-       yarn create fuwari
-       pnpm create fuwari@latest
-       bun create fuwari@latest
-       deno run -A npm:create-fuwari@latest
-       ```
-2. Để chỉnh sửa blog của bạn trên máy cục bộ, hãy clone kho lưu trữ của bạn, chạy lệnh `pnpm install` để cài đặt các phụ thuộc..
-    - Cài đặt [pnpm](https://pnpm.io) `npm install -g pnpm` nếu chưa có.
-3. Chỉnh sửa tệp cấu hình `src/config.ts` để tùy chỉnh blog của bạn.
-4. Chạy `pnpm new-post <filename>` để tạo một bài viết mới và chỉnh sửa nó trong `src/content/posts/`.
-5. Triển khai blog của bạn lên Vercel, Netlify, GitHub Pages, etc. theo [chỉ dẫn](https://docs.astro.build/en/guides/deploy/). Bạn cần chỉnh sửa cấu hình trang web trong `astro.config.mjs` trước khi triển khai.
+1. Clone [Yurari](https://github.com/Cutlets/yurari) rồi mở thư mục kho mã.
+2. Dùng phiên bản Node.js trong [`.nvmrc`](../.nvmrc). Cài pnpm bằng `npm install -g pnpm@12.29.0` nếu cần, rồi chạy `pnpm install --frozen-lockfile`.
+   - Tệp nhị phân Node.js chính thức cho Linux có thể cần gói `libatomic` của bản phân phối. [Ghi chú phát hành Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
+3. Chỉnh sửa [`src/config.ts`](../src/config.ts) để tùy chỉnh blog, rồi chạy `pnpm dev`.
+4. Chạy `pnpm new-post <filename>` để tạo bài viết Markdown và chỉnh sửa trong `src/content/posts/`.
+5. Đặt `site` trong [`astro.config.mjs`](../astro.config.mjs) thành URL của trang web. Nếu xuất bản trên đường dẫn con như `/journal/`, hãy đặt cả `base`. Chạy `pnpm build` rồi triển khai `dist/` lên dịch vụ lưu trữ tĩnh. [Hướng dẫn triển khai Astro](https://docs.astro.build/en/guides/deploy/)
+
+Để thử tìm kiếm Pagefind trên máy cục bộ, chạy `pnpm build` rồi `pnpm preview`.
 
 ## 📝 Tiêu đề đầy đủ của bài viết
 
@@ -47,17 +40,20 @@ image: ./cover.jpg
 tags: [Foo, Bar]
 category: Front-end
 draft: false
-lang: jp      # Chỉ đặt nếu ngôn ngữ của bài viết khác với ngôn ngữ của trang web trong `config.ts`
+lang: ja      # Chỉ đặt nếu ngôn ngữ của bài viết khác với ngôn ngữ của trang web trong src/config.ts
 ---
 ```
 
+Đặt `cover.jpg` cùng thư mục với tệp Markdown. Có thể bỏ trường `image` nếu bài viết không có ảnh bìa.
+
 ## 🧩 Cú pháp Markdown mở rộng
 
-Ngoài việc Astro đã có hỗ trợ mặc định cho [Markdown vị Github](https://github.github.com/gfm/), một số tính năng Markdown khác cũng đã được bổ sung:
+Yurari hỗ trợ [GitHub Flavored Markdown](https://github.github.com/gfm/) và các phần mở rộng sau.
 
-- Chêm xen ([Xem trước và Cách sử dụng](https://fuwari.vercel.app/posts/markdown-extended/#admonitions))
-- Thẻ hiển thị kho lưu trữ GitHub ([Xem trước và Cách sử dụng](https://fuwari.vercel.app/posts/markdown-extended/#github-repository-cards))
-- Các khối mã nâng cao với Expressive Code ([Xem trước](https://fuwari.vercel.app/posts/expressive-code/) / [Tài liệu](https://expressive-code.com/))
+- Chêm xen ([Xem trước và Cách sử dụng](../src/content/posts/markdown-extended.md#admonitions))
+- Thẻ hiển thị kho lưu trữ GitHub ([Xem trước và Cách sử dụng](../src/content/posts/markdown-extended.md#github-repository-cards))
+- Các khối mã nâng cao với Expressive Code ([Xem trước](../src/content/posts/expressive-code.md) / [Tài liệu](https://expressive-code.com/))
+- Công thức trong dòng và dạng khối bằng KaTeX. [Ví dụ](../src/content/posts/markdown.md)
 
 ## ⚡ Lệnh
 
@@ -65,11 +61,12 @@ Tất cả các lệnh được chạy từ thư mục gốc của dự án, t�
 
 | Lệnh                    | Mục đích                                              |
 |:---------------------------|:----------------------------------------------------|
-| `pnpm install`             | Cài đặt các phụ thuộc                               |
+| `pnpm install --frozen-lockfile` | Cài đặt các gói phụ thuộc từ tệp khóa |
 | `pnpm dev`                 | Khởi động máy chủ cục bộ tại `localhost:4321`         |
-| `pnpm build`               | Xây dựng trang web của bạn vào `./dist/`             |
+| `pnpm build` | Tạo trang web tĩnh và chỉ mục Pagefind trong `dist/` |
 | `pnpm preview`             | Xem trước bản web cục bộ của bạn, trước khi triển khai        |
-| `pnpm check`               | Chạy kiểm tra lỗi trong mã của bạn                 |
+| `pnpm check` | Chạy chẩn đoán của Astro |
+| `pnpm type-check` | Tạo kiểu Astro và kiểm tra khai báo TypeScript |
 | `pnpm format`              | Định dạng mã của bạn bằng Biome                       |
 | `pnpm new-post <filename>` | Tạo một bài viết mới                               |
 | `pnpm astro ...`           | Chạy các lệnh CLI như `astro add`, `astro check`    |

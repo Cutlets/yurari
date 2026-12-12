@@ -1,10 +1,10 @@
-# 🍥Fuwari
+# Yurari
 
-[Astro](https://astro.build) で構築された静的ブログテンプレート
+[Fuwari](https://github.com/saicaca/fuwari) をベースに [Astro](https://astro.build) で構築した静的ブログテンプレートです。Node.js 26.15.0 LTS と pnpm 12.29.0 で動作を確認しています。
 
-[**🖥️ライブデモ (Vercel)**](https://fuwari.vercel.app)
+[元の Fuwari のデモ](https://fuwari.vercel.app)
 
-![Preview Image](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Fuwari のプレビュー](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
 ## ✨ 特徴
 
@@ -13,48 +13,21 @@
 - [x] ライト/ダークテーマ対応
 - [x] カスタマイズ可能なテーマカラーとバナー
 - [x] レスポンシブデザイン
-- [ ] コメント機能
-- [x] 検索機能
+- [x] [Pagefind](https://pagefind.app/) による検索
+- [x] [Markdown 拡張機能](../src/content/posts/markdown-extended.md)
 - [x] 目次
+- [x] RSS フィード
 
-## 👀 以下が必要
+## 🚀 はじめに
 
-- Node.js <= 22
-- pnpm <= 9
+1. [Yurari](https://github.com/Cutlets/yurari) をクローンし、リポジトリのディレクトリを開きます。
+2. [`.nvmrc`](../.nvmrc) に記載の Node.js を使います。必要に応じて `npm install -g pnpm@12.29.0` で pnpm を入れ、`pnpm install --frozen-lockfile` を実行します。
+   - Linux 向け公式バイナリには、ディストリビューションの `libatomic` パッケージが必要な場合があります。[Node.js 26 LTS のリリースノート](https://nodejs.org/en/blog/release/v26.13.0)
+3. [`src/config.ts`](../src/config.ts) でブログ設定を変更し、`pnpm dev` を実行します。
+4. `pnpm new-post <filename>` で Markdown 記事を作成し、`src/content/posts/` 内のファイルを編集します。
+5. [`astro.config.mjs`](../astro.config.mjs) の `site` に公開 URL を指定します。`/journal/` のようなサブパスで公開する場合は、`base` も設定します。`pnpm build` を実行し、`dist/` を静的ホスティングに公開します。[Astro のデプロイガイド](https://docs.astro.build/ja/guides/deploy/)
 
-## 🚀 使用方法 1
-
-[create-fuwari](https://github.com/L4Ph/create-fuwari)を使用して、ローカルにプロジェクトを初期化します。
-
-```sh
-# npm
-npm create fuwari@latest
-
-# yarn
-yarn create fuwari
-
-# pnpm
-pnpm create fuwari@latest
-
-# bun
-bun create fuwari@latest
-
-# deno
-deno run -A npm:create-fuwari@latest
-```
-
-1. `src/config.ts` ファイルを編集する事でブログを自分好みにカスタマイズ出来ます。
-2. `pnpm new-post <filename>` で新しい記事を作成し、`src/content/posts/`.フォルダ内で編集します。
-3. 作成したブログをVercel、Netlify、GitHub Pagesなどにデプロイするには[ガイド](https://docs.astro.build/ja/guides/deploy/)に従って下さい。加えて、別途デプロイを行う前に `astro.config.mjs` を編集してサイト構成を変更する必要があります。
-
-## 🚀 使用方法 2
-
-1. [テンプレート](https://github.com/saicaca/fuwari/generate)から新しいリポジトリを作成するかCloneをします。
-2. ブログをローカルで編集するには、リポジトリをクローンした後、`pnpm install` と `pnpm add sharp` を実行して依存関係をインストールします。  
-   - [pnpm](https://pnpm.io) がインストールされていない場合は `npm install -g pnpm` で導入可能です。
-3. `src/config.ts` ファイルを編集する事でブログを自分好みにカスタマイズ出来ます。
-4. `pnpm new-post <filename>` で新しい記事を作成し、`src/content/posts/`.フォルダ内で編集します。
-5. 作成したブログをVercel、Netlify、GitHub Pagesなどにデプロイするには[ガイド](https://docs.astro.build/ja/guides/deploy/)に従って下さい。加えて、別途デプロイを行う前に `astro.config.mjs` を編集してサイト構成を変更する必要があります。
+Pagefind の検索をローカルで試すには、`pnpm build` の後に `pnpm preview` を実行します。
 
 ## ⚙️ 記事のフロントマター
 
@@ -63,12 +36,14 @@ deno run -A npm:create-fuwari@latest
 title: My First Blog Post
 published: 2023-09-09
 description: This is the first post of my new Astro blog.
-image: /images/cover.jpg
+image: ./cover.jpg
 tags: [Foo, Bar]
 category: Front-end
 draft: false
 ---
 ```
+
+`cover.jpg` は Markdown ファイルと同じディレクトリに置きます。カバー画像の指定は任意です。
 
 ## 🧞 コマンド
 
@@ -76,10 +51,12 @@ draft: false
 
 | Command                             | Action                                      |
 |:------------------------------------|:--------------------------------------------|
-| `pnpm install` AND `pnpm add sharp` | 依存関係のインストール                                 |
+| `pnpm install --frozen-lockfile` | ロックファイルに従って依存関係をインストール |
 | `pnpm dev`                          | `localhost:4321` で開発用ローカルサーバーを起動            |
-| `pnpm build`                        | `./dist/` にビルド内容を出力                         |
+| `pnpm build` | 静的サイトと Pagefind のインデックスを `dist/` に生成 |
 | `pnpm preview`                      | デプロイ前の内容をローカルでプレビュー                         |
+| `pnpm check` | Astro の診断を実行 |
+| `pnpm type-check` | Astro の型を生成し、TypeScript の型宣言を検査 |
 | `pnpm new-post <filename>`          | 新しい投稿を作成                                    |
 | `pnpm astro ...`                    | `astro add`, `astro check` の様なコマンドを実行する際に使用 |
 | `pnpm astro --help`                 | Astro CLIのヘルプを表示                            |

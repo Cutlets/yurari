@@ -1,12 +1,12 @@
-# 🍥Fuwari
+# Yurari
 
-[Astro](https://astro.build)로 구축된 정적 블로그 템플릿입니다.
+[Fuwari](https://github.com/saicaca/fuwari)를 기반으로 한 [Astro](https://astro.build) 정적 블로그 템플릿입니다. Node.js 26.15.0 LTS와 pnpm 12.29.0에서 검증했습니다.
 
 [의존성 업그레이드 계획](dependency-upgrade-plan.md)
 
-[**🖥️미리보기 (Vercel)**](https://fuwari.vercel.app)
+[**원본 Fuwari 데모**](https://fuwari.vercel.app)
 
-![Preview Image](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![Fuwari 미리보기](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
 ## ✨ 특징
 
@@ -16,26 +16,20 @@
 - [x] 사용자 정의 가능한 테마 색상 및 배너
 - [x] 반응형 디자인
 - [x] [Pagefind](https://pagefind.app/)를 이용한 검색 기능
-- [x] [Markdown 확장 기능](https://github.com/saicaca/fuwari?tab=readme-ov-file#-markdown-extended-syntax)
+- [x] [Markdown 확장 기능](../src/content/posts/markdown-extended.md)
 - [x] 목차
 - [x] RSS 피드
 
 ## 🚀 시작하기
-1. 블로그 저장소를 생성하세요:
-   - 이 템플릿에서 [새 저장소를 생성](https://github.com/saicaca/fuwari/generate)하거나 이 저장소를 포크하세요.
-   - 또는 다음 명령어 중 하나를 실행하세요:
-   ```sh
-       npm create fuwari@latest
-       yarn create fuwari
-       pnpm create fuwari@latest
-       bun create fuwari@latest
-       deno run -A npm:create-fuwari@latest
-   ```
-2. 로컬에서 블로그를 수정하려면, 저장소를 복제하고 `pnpm install`을 실행하여 종속성을 설치하세요.
-   - [pnpm](https://pnpm.io)이 설치되어 있지 않다면 `npm install -g pnpm`을 실행하여 설치하세요.
-3. `src/config.ts`설정 파일을 수정하여 블로그를 커스터마이징하세요.
-4. `pnpm new-post <filename>`을 실행하여 새 게시물을 만들고 `src/content/posts/`에서 수정하세요.
-5. [가이드](https://docs.astro.build/en/guides/deploy/)에 따라 블로그를 Vercel, Netlify, Github Pages 등에 배포하세요. 배포하기 전에 `astro.config.mjs`에서 사이트 구성을 수정해야 합니다.
+
+1. [Yurari 저장소](https://github.com/Cutlets/yurari)를 복제하고 저장소 디렉터리를 엽니다.
+2. [`.nvmrc`](../.nvmrc)에 지정된 Node.js를 사용합니다. pnpm이 필요하면 `npm install -g pnpm@12.29.0`으로 설치한 뒤 `pnpm install --frozen-lockfile`을 실행합니다.
+   - 공식 Linux 바이너리는 배포판에 따라 `libatomic` 패키지가 필요할 수 있습니다. [Node.js 26 LTS 릴리스 노트](https://nodejs.org/en/blog/release/v26.13.0)
+3. [`src/config.ts`](../src/config.ts)에서 블로그 설정을 수정한 뒤 `pnpm dev`를 실행합니다.
+4. `pnpm new-post <filename>`으로 새 Markdown 글을 만들고 `src/content/posts/`에서 수정합니다.
+5. [`astro.config.mjs`](../astro.config.mjs)의 `site`에 배포 URL을 설정합니다. `/journal/` 같은 하위 경로에 배포한다면 `base`도 지정합니다. `pnpm build`를 실행하고 `dist/`를 정적 호스팅에 배포합니다. [Astro 배포 가이드](https://docs.astro.build/en/guides/deploy/)
+
+Pagefind 검색은 `pnpm build` 후 `pnpm preview`를 실행해 확인할 수 있습니다.
 
 ## ⚙️ 게시물의 머리말 설정
 
@@ -48,28 +42,33 @@ image: ./cover.jpg
 tags: [Foo, Bar]
 category: Front-end
 draft: false
-lang: jp      # 게시물의 언어가 `config.ts`의 사이트 언어와 다른 경우에만 설정합니다.
+lang: ja      # 글의 언어가 src/config.ts의 사이트 언어와 다를 때 지정합니다.
 ---
 ```
+
+`cover.jpg`는 Markdown 파일과 같은 폴더에 둡니다. 표지 없이 글을 쓰려면 `image` 필드를 생략합니다.
+
 ## 🧩 마크다운 확장 구문
-Astro의 기본 [GitHub Flavored Markdown](https://github.github.com/gfm/) 지원 외에도 몇 가지 추가적인 마크다운 기능이 포함되어 있습니다.
-- Admonitions ([미리보기 및 사용법](https://fuwari.vercel.app/posts/markdown-extended/#admonitions))
-- GitHub 저장소 카드 ([미리보기 및 사용법](https://fuwari.vercel.app/posts/markdown-extended/#github-repository-cards))
-- Expressive Code를 사용한 향상된 코드 블록 ([미리보기](https://fuwari.vercel.app/posts/expressive-code/) / [문서](https://expressive-code.com/))
 
+Yurari는 [GitHub Flavored Markdown](https://github.github.com/gfm/)과 다음 확장 기능을 지원합니다.
 
+- GitHub 스타일 알림을 포함한 강조 상자. [예제](../src/content/posts/markdown-extended.md#admonitions)
+- GitHub 저장소 카드. [예제](../src/content/posts/markdown-extended.md#github-repository-cards)
+- Expressive Code 코드 블록. [예제](../src/content/posts/expressive-code.md) · [문서](https://expressive-code.com/)
+- KaTeX 인라인·블록 수식. [예제](../src/content/posts/markdown.md)
 
 ## ⚡ 명령어
 
-모든 명령어는 프로젝트 최상단, 터미널에서 실행됩니다:
+프로젝트 루트에서 실행합니다.
 
 | Command                             | Action                                           |
 |:------------------------------------|:-------------------------------------------------|
-| `pnpm install` | 종속성을 설치합니다.                            |
+| `pnpm install --frozen-lockfile`    | 잠금 파일에 따라 의존성을 설치합니다. |
 | `pnpm dev`                          | `localhost:4321`에서 로컬 개발 서버를 시작합니다.      |
-| `pnpm build`                        | `./dist/`에 프로덕션 사이트를 구축합니다.         |
-| `pnpm check`                        | 코드에서 오류를 확인합니다.         |
-| `pnpm format`                        | Biome을 사용하여 코드를 포멧합니다.         |
+| `pnpm build`                        | `dist/`에 정적 사이트와 Pagefind 색인을 생성합니다. |
+| `pnpm check`                        | Astro 진단을 실행합니다. |
+| `pnpm type-check`                   | Astro 타입을 생성하고 TypeScript 선언을 검사합니다. |
+| `pnpm format`                       | Biome으로 코드 형식을 정리합니다. |
 | `pnpm preview`                      | 배포하기 전에 로컬에서 빌드 미리보기     |
 | `pnpm new-post <filename>`          | 새 게시물 작성                                |
 | `pnpm astro ...`                    | `astro add`, `astro check`와 같은 CLI 명령어 실행 |

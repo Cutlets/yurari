@@ -1,10 +1,10 @@
-# 🍥Fuwari
+# Yurari
 
-แม่แบบสำหรับเว็บบล็อกแบบ static สร้างด้วย [Astro](https://astro.build)
+แม่แบบบล็อกแบบสแตติกที่ต่อยอดจาก [Fuwari](https://github.com/saicaca/fuwari) และสร้างด้วย [Astro](https://astro.build) ผ่านการทดสอบด้วย Node.js 26.15.0 LTS และ pnpm 12.29.0
 
-[**🖥️ ตัวอย่างการใช้งานจริง (Vercel)**](https://fuwari.vercel.app)
+[ตัวอย่างเว็บไซต์ Fuwari ต้นฉบับ](https://fuwari.vercel.app)
 
-![ภาพตัวอย่าง](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+![ภาพตัวอย่าง Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
 ## ✨ คุณสมบัติ
 
@@ -14,27 +14,20 @@
 - [x] ปรับแต่งสีธีมและแบนเนอร์ได้
 - [x] Responsive design (หน้าตาเว็บปรับเปลี่ยนตามขนาดจอ)
 - [x] ฟังก์ชันการค้นหา ขับเคลื่อนด้วย [Pagefind](https://pagefind.app/)
-- [x] [คุณสมบัติเพิ่มเติมสำหรับมาร์กดาวน์](https://github.com/saicaca/fuwari/blob/main/docs/README.th.md#-markdown-extended-syntax)
+- [x] [คุณสมบัติเพิ่มเติมสำหรับมาร์กดาวน์](../src/content/posts/markdown-extended.md)
 - [x] สารบัญ
 - [x] RSS feed
 
 ## 🚀 เริ่มต้นใช้งาน
 
-1. สร้าง repository ใหม่สำหรับบล็อกของคุณ:
-    - [Generate repository ใหม่](https://github.com/saicaca/fuwari/generate) ขึ้นมาจากแม่แบบนี้ หรือจะ fork repository นี้ก็ได้
-    - หรือจะสร้างโดยการเลือกรันคำสั่งต่อไปนี้ คำสั่งใดคำสั่งหนึ่ง:
-       ```sh
-       npm create fuwari@latest
-       yarn create fuwari
-       pnpm create fuwari@latest
-       bun create fuwari@latest
-       deno run -A npm:create-fuwari@latest
-       ```
-2. เริ่มแก้ไขบล็อกของคุณแบบ local โดยการ clone repository ของคุณ (จากข้อ 1) ไว้ในเครื่องของคุณ แล้วรันคำสั่ง `pnpm install` เพื่อติดตั้ง dependencies ที่จำเป็น
-    - ติดตั้ง [pnpm](https://pnpm.io) ด้วยคำสั่ง `npm install -g pnpm` ก่อน ถ้ายังไม่เคยติดตั้ง
-3. แก้ไขไฟล์การตั้งค่า `src/config.ts` เพื่อปรับแต่งบล็อกของคุณ
-4. รันคำสั่ง `pnpm new-post <filename>` เพื่อสร้างโพสต์ใหม่ใน `src/content/posts/` และแก้ไขไฟล์โพสต์นั้น ๆ ให้สมบูรณ์
-5. Deploy เว็บบล็อกของคุณไปยัง Vercel, Netlify, GitHub Pages หรือบริการอื่น ๆ โดยอ้างอิงวิธีการจาก[คู่มือนี้](https://docs.astro.build/en/guides/deploy/) อย่าลืมแก้ไขการตั้งค่าเว็บไซต์ในไฟล์ `astro.config.mjs` ก่อนที่คุณจะ deploy เว็บ
+1. โคลน [Yurari](https://github.com/Cutlets/yurari) แล้วเปิดโฟลเดอร์ของโปรเจกต์
+2. ใช้ Node.js รุ่นที่ระบุใน [`.nvmrc`](../.nvmrc) หากยังไม่มี pnpm ให้ติดตั้งด้วย `npm install -g pnpm@12.29.0` แล้วรัน `pnpm install --frozen-lockfile`
+   - ไบนารี Node.js สำหรับ Linux จากโครงการ Node.js อาจต้องใช้แพ็กเกจ `libatomic` จากดิสทริบิวชันที่ใช้อยู่ [บันทึกการเผยแพร่ Node.js 26 LTS](https://nodejs.org/en/blog/release/v26.13.0)
+3. ปรับแต่งบล็อกใน [`src/config.ts`](../src/config.ts) แล้วรัน `pnpm dev`
+4. รัน `pnpm new-post <filename>` เพื่อสร้างโพสต์ Markdown แล้วแก้ไขไฟล์ใน `src/content/posts/`
+5. ตั้งค่า `site` ใน [`astro.config.mjs`](../astro.config.mjs) ให้เป็น URL ของเว็บไซต์จริง หากเผยแพร่ในเส้นทางย่อย เช่น `/journal/` ให้ตั้งค่า `base` ด้วย รัน `pnpm build` แล้วอัปโหลด `dist/` ไปยังโฮสต์แบบสแตติก [คู่มือการเผยแพร่ Astro](https://docs.astro.build/en/guides/deploy/)
+
+หากต้องการลองค้นหาด้วย Pagefind ในเครื่อง ให้รัน `pnpm build` แล้วตามด้วย `pnpm preview`
 
 ## 📝 Frontmatter (ส่วนหัวไฟล์) ของโพสต์
 
@@ -47,17 +40,20 @@ image: ./cover.jpg
 tags: [Foo, Bar]
 category: Front-end
 draft: false
-lang: jp      # เขียนค่านี้เมื่อภาษาของโพสต์นั้น ๆ แตกต่างจากภาษาของเว็บไซต์ที่ตั้งค่าไว้ใน `config.ts` เท่านั้น
+lang: ja      # เขียนค่านี้เมื่อภาษาของโพสต์นั้น ๆ แตกต่างจากภาษาของเว็บไซต์ที่ตั้งค่าไว้ใน src/config.ts เท่านั้น
 ---
 ```
 
+วาง `cover.jpg` ไว้ในโฟลเดอร์เดียวกับไฟล์ Markdown หากไม่ใช้ภาพปก ให้เว้นฟิลด์ `image` ได้
+
 ## 🧩 Markdown Extended Syntax
 
-เดิมที Astro มีการสนับสนุน[ภาษามาร์กดาวน์แบบของ GitHub](https://github.github.com/gfm/) ไว้อยู่แล้ว แต่ Fuwari ได้เพิ่มเติมคุณสมบัติพิเศษอื่น ๆ เข้าไปอีก:
+Yurari รองรับ [GitHub Flavored Markdown](https://github.github.com/gfm/) และส่วนขยายต่อไปนี้
 
-- Admonitions หรือ กล่องข้อมูลพิเศษ ([ดูตัวอย่างและการใช้งาน](https://fuwari.vercel.app/posts/markdown-extended/#admonitions))
-- การ์ด GitHub Repository ([ดูตัวอย่างและการใช้งาน](https://fuwari.vercel.app/posts/markdown-extended/#github-repository-cards))
-- บล็อกโค้ดขั้นสูง ด้วย Expressive Code ([ดูตัวอย่าง](https://fuwari.vercel.app/posts/expressive-code/) / [เอกสารประกอบ](https://expressive-code.com/))
+- Admonitions หรือ กล่องข้อมูลพิเศษ ([ดูตัวอย่างและการใช้งาน](../src/content/posts/markdown-extended.md#admonitions))
+- การ์ด GitHub Repository ([ดูตัวอย่างและการใช้งาน](../src/content/posts/markdown-extended.md#github-repository-cards))
+- บล็อกโค้ดขั้นสูง ด้วย Expressive Code ([ดูตัวอย่าง](../src/content/posts/expressive-code.md) / [เอกสารประกอบ](https://expressive-code.com/))
+- สูตรคณิตศาสตร์แบบในบรรทัดและแบบแยกบล็อกด้วย KaTeX [ตัวอย่าง](../src/content/posts/markdown.md)
 
 ## ⚡ คำสั่ง
 
@@ -65,11 +61,12 @@ lang: jp      # เขียนค่านี้เมื่อภาษาข�
 
 | คำสั่ง                       | การทำงาน                                               |
 |:---------------------------|:-------------------------------------------------------|
-| `pnpm install`             | ติดตั้ง dependencies                                      |
+| `pnpm install --frozen-lockfile` | ติดตั้ง dependencies ตามไฟล์ล็อก |
 | `pnpm dev`                 | เปิดเซิร์ฟเวอร์สำหรับการพัฒนาแบบ local ที่ `localhost:4321`    |
-| `pnpm build`               | Build เว็บไซต์สำหรับใช้งานจริงไปยังโฟลเดอร์ `./dist/`         |
+| `pnpm build` | สร้างเว็บสแตติกและดัชนี Pagefind ใน `dist/` |
 | `pnpm preview`             | ดูตัวอย่าง build ของคุณแบบ local ก่อนที่จะ deploy จริง         |
-| `pnpm check`               | ดำเนินการตรวจสอบหาข้อผิดพลาดในโค้ดของคุณ                    |
+| `pnpm check` | รันการตรวจสอบของ Astro |
+| `pnpm type-check` | สร้างชนิดข้อมูลของ Astro และตรวจสอบการประกาศชนิดของ TypeScript |
 | `pnpm format`              | จัดรูปแบบโค้ดของคุณด้วย Biome                               |
 | `pnpm new-post <filename>` | สร้างโพสต์ใหม่                                            |
 | `pnpm astro ...`           | รันคำสั่ง CLI เช่น `astro add`, `astro check`              |
