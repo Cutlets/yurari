@@ -8,8 +8,8 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 
 | 구성 요소 | 현재 | 업그레이드 후보와 제약 |
 | --- | --- | --- |
-| Node.js / pnpm | Node 22.24.0 / pnpm 12.29.0 | pnpm 변경은 잠금 파일과 설치 스크립트 정책을 포함해 별도 커밋으로 검증했다. |
-| Astro / Svelte | Astro 7.5.1, Vite 8.4.2, 어댑터 9.1.7, Svelte 5.60.2 | Astro와 어댑터는 Node 22.23.4 이상을 요구한다. 현재 Node 22.24.0에서 호환성을 확인했다. |
+| Node.js / pnpm | Node 26.15.0 LTS / pnpm 12.29.0 | `.nvmrc`가 로컬 Node 버전을 지정한다. Node 26 공식 Linux 바이너리는 `libatomic`에 연결된다. |
+| Astro / Svelte | Astro 7.5.1, Vite 8.4.2, 어댑터 9.1.7, Svelte 5.60.2 | Astro와 어댑터는 Node 22.23.4 이상을 요구한다. Node 26.15.0에서 호환성을 확인했다. |
 | RSS / 사이트맵 | `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8 | 기본 및 하위 경로에서 생성된 XML과 게시물 URL을 대조했다. |
 | Tailwind CSS / Vite 플러그인 | Tailwind 4.3.5, `@tailwindcss/vite` 4.3.5 | Astro 메이저 버전을 올릴 때 Vite 플러그인 호환성을 다시 확인한다. |
 | Markdown / 검색 / 전환 | Expressive Code 0.44.4, KaTeX 0.19.1, Pagefind 1.6.0, `@swup/astro` 1.8.0, Swup 4.10.0 | Pagefind의 설치 버전을 빌드 출력 및 브라우저 요청 경로에 사용한다. |
@@ -101,6 +101,11 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - TypeScript는 6.x 최신 안정판인 6.0.3으로 유지했다. 나머지 직접 의존성 47개와 pnpm 12.29.0은 npm 최신 안정판과 일치했다.
 - 잠금 파일에서 상위 패키지의 허용 범위에 해당하는 간접 의존성을 갱신했다. Babel 코어 7.29.17, Terser 5.51.4, Swup 접근성 플러그인 5.3.0, Markdown 파서 `micromark` 4.0.3 등이 포함된다. TypeScript와 Node 타입은 해석 대상에서 제외했다. Vite 8.4.2의 Rolldown 범위 `~1.4.0`에 맞춰 1.4.0을 사용한다. [pnpm update](https://pnpm.io/cli/update)
 - Node 22.24.0에서 잠금 파일 설치, peer 검사, `pnpm type-check`, `pnpm check`, Biome, `pnpm build`를 통과했다. Chromium 데스크톱·모바일의 루트와 `/journal/`에서 검색과 초안 제외, Swup 전환 후 키보드 초점, Markdown·KaTeX 렌더링을 확인했다. RSS와 사이트맵의 글 주소 및 Pagefind 색인 페이지 수를 이전 빌드와 대조했다.
+
+### Node.js 26 LTS 전환
+
+- `.nvmrc`를 Node 26.15.0 LTS로 올리고 Node 내장 모듈의 타입 검사용으로 `@types/node` 26.x를 개발 의존성에 명시했다. TypeScript 6.0.3과 pnpm 12.29.0 조합으로 엄격한 엔진·peer 검사와 잠금 파일 설치를 통과했다. [Node.js 26.15.0 릴리스](https://nodejs.org/en/blog/release/v26.15.0)
+- 루트와 `/journal/`을 새로 설치하고 `pnpm type-check`, `pnpm check`, Biome, 프로덕션 빌드를 통과했다. Sharp 이미지 최적화와 Pagefind 색인 생성도 실행됐다. Node 22 빌드와 게시물·RSS·사이트맵을 대조하고 Chromium 데스크톱·모바일에서 검색, Swup, 메뉴·테마, Markdown·KaTeX를 확인했다.
 
 ## 단계별 통과 기준과 복구
 

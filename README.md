@@ -1,6 +1,6 @@
 # 🍥Fuwari
 
-A static blog template built with [Astro](https://astro.build). The current build has been verified with Node.js 22.24.0 and pnpm 12.29.0.
+A static blog template built with [Astro](https://astro.build). The current build has been verified with Node.js 26.15.0 LTS and pnpm 12.29.0.
 
 [Dependency upgrade plan (한국어)](docs/dependency-upgrade-plan.md)
 
@@ -42,6 +42,7 @@ A static blog template built with [Astro](https://astro.build). The current buil
        deno run -A npm:create-fuwari@latest
        ```
 2. To edit your blog locally, clone your repository, run `pnpm install` to install dependencies.
+    - Use the Node.js version in `.nvmrc`. The official Linux binary may require your distribution's `libatomic` package. [Node.js 26 LTS release notes](https://nodejs.org/en/blog/release/v26.13.0)
     - Install [pnpm](https://pnpm.io) with `npm install -g pnpm@12.29.0` if needed.
 3. Edit the config file `src/config.ts` to customize your blog.
 4. Run `pnpm new-post <filename>` to create a new post and edit it in `src/content/posts/`.
