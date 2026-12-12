@@ -56,13 +56,13 @@ export const navBarConfig: NavBarConfig = {
 
 export const profileConfig: ProfileConfig = {
 	avatar: "assets/images/demo-avatar.png",
-	name: siteConfig.title,
-	bio: "A static blog based on Fuwari.",
+	name: "Cutlets",
+	bio: "Maintainer of Yurari.",
 	links: [
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
-			url: projectRepositoryUrl,
+			url: "https://github.com/Cutlets",
 		},
 	],
 };

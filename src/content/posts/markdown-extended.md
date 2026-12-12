@@ -2,22 +2,22 @@
 title: Markdown Extended Features
 published: 2024-05-01
 updated: 2024-11-29
-description: 'Read more about Markdown features in Fuwari'
+description: 'Examples of GitHub cards, admonitions, and spoilers in Yurari.'
 image: ''
-tags: [Demo, Example, Markdown, Fuwari]
+tags: [Demo, Example, Markdown, Yurari]
 category: 'Examples'
 draft: false 
 ---
 
 ## GitHub Repository Cards
-You can add dynamic cards that link to GitHub repositories, on page load, the repository information is pulled from the GitHub API. 
+GitHub repository cards display project details fetched from the GitHub API when the page loads.
 
-::github{repo="Fabrizz/MMM-OnSpotify"}
+::github{repo="Cutlets/yurari"}
 
 Create a GitHub repository card with the code `::github{repo="<owner>/<repo>"}`.
 
 ```markdown
-::github{repo="saicaca/fuwari"}
+::github{repo="Cutlets/yurari"}
 ```
 
 ## Admonitions
