@@ -8,7 +8,7 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 
 | 구성 요소 | 현재 | 업그레이드 후보와 제약 |
 | --- | --- | --- |
-| Node.js / pnpm | Node 고정값 없음 / pnpm 9.14.4 | 기준선에 사용한 Node 22.24.0을 먼저 고정한다. pnpm 12.29.0은 잠금 파일과 설치 스크립트 정책을 별도 변경에서 검증한다. |
+| Node.js / pnpm | Node 22.24.0 / pnpm 9.14.4 | pnpm 12.29.0은 잠금 파일과 설치 스크립트 정책을 별도 변경에서 검증한다. |
 | Astro / Svelte | Astro 5.13.10, 어댑터 7.2.3, Svelte 5.39.8 | Astro 6을 경유해 7.5.1로 이동한다. 최종 후보인 `@astrojs/svelte` 9.1.7은 Astro 7과 Svelte 5.43.6 이상(5.x)을 요구한다. Svelte 후보는 5.60.2다. |
 | Tailwind / PostCSS | Tailwind 3.4.19, `@astrojs/tailwind` 6.0.2 | Tailwind와 `@tailwindcss/vite`를 4.3.5로 맞춘다. 기존 PostCSS nesting, typography, 클래스 기반 다크 모드를 이관한다. |
 | Markdown / 검색 / 전환 | Expressive Code 0.41.4, Pagefind 1.4.0, `@swup/astro` 1.7.0 | 각각 0.44.4, 1.6.0, 1.8.0을 후보로 둔다. Expressive Code의 코어와 플러그인은 함께 올린다. |
@@ -54,6 +54,12 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 
 - **RSS 본문 · 5단계 Markdown 처리기 확정 후.** 사이트와 RSS가 각각 Astro와 `markdown-it`으로 같은 글을 렌더링한다. 현재 `markdown-extended` 글의 RSS 본문에는 `:::note`와 `::github`가 원문 그대로 보인다. Astro가 렌더링한 본문을 피드에서 재사용하고 기존 HTML 정제를 유지한다. 피드 리더에서 경고문 본문·코드·링크가 읽히고, 루트와 하위 경로 배포에서 상대 이미지와 링크가 올바른 절대 URL로 풀리며, RSS가 유효한 XML이어야 한다. [이슈 #426](https://github.com/saicaca/fuwari/issues/426) · [PR #712](https://github.com/saicaca/fuwari/pull/712)
 - **수식 없는 페이지의 로딩 비용 · 5단계 이후.** 공통 레이아웃에서 KaTeX CSS를 불러와 홈과 `video` 글도 KaTeX 폰트 정의가 든 스타일시트를 참조한다. 렌더링된 콘텐츠에 수식이 있는 페이지에서만 수식 스타일을 로드하도록 개선한다. 홈·일반 글·수식 글의 CSS 요청과 전송량을 같은 조건에서 비교하고, 일반 글에서 수식 글로 Swup 이동한 뒤에도 인라인·블록 수식이 정상 표시되는지 확인한다. [PR #778](https://github.com/saicaca/fuwari/pull/778)
+
+## 1–2단계 실행 결과
+
+- **1단계 완료.** `.nvmrc`에 Node 22.24.0을 고정했다. Svelte 어댑터 7.2.3에서 테마 버튼과 아카이브 props를 정리해 `pnpm check`의 오류·경고·힌트를 모두 해소했다.
+- **2단계 완료.** `posts`와 `spec`을 Content Layer로 이관했다. 이관 전후 정적 페이지 8개, 공개 글 5개, RSS 항목 5개, Pagefind 색인 6개를 대조했다. 공개 글 경로는 `/posts/expressive-code/`, `/posts/guide/`, `/posts/markdown-extended/`, `/posts/markdown/`, `/posts/video/`이며 RSS와 사이트맵도 일치했다.
+- 기본 주소와 `/journal/` 하위 경로에서 Chromium으로 실제 검색을 확인했다. 하위 경로 빌드에 중첩 글, 사용자 지정 slug, 2.4 MB 표지, 본문 이미지, 인라인·블록 수식, 초안을 넣어 공개 글 7개의 HTML·RSS·사이트맵이 일치하는지 확인했다. 쿼리·앵커를 포함한 상대 링크로 대상 글을 열었고, 표지를 일부러 누락했을 때 오류에 이미지와 원본 글 경로가 함께 출력됐다.
 
 ## 단계별 통과 기준과 복구
 
