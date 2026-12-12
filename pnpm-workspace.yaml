@@ -9,6 +9,10 @@ minimumReleaseAgeExclude:
   - postcss@8.5.35
   - svelte2tsx@0.7.65
 allowBuilds:
-  "@parcel/watcher": true
-  esbuild: true
   sharp: true
+# Use the same KaTeX release for Markdown rendering and browser assets.
+catalog:
+  katex: 0.19.1
+overrides:
+  "rehype-katex@7.0.1>katex": "catalog:"
+  "micromark-extension-math@3.1.0>katex": "catalog:"

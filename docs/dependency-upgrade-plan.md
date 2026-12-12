@@ -12,8 +12,8 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 | Astro / Svelte | Astro 7.5.1, Vite 8.4.2, 어댑터 9.1.7, Svelte 5.60.2 | Astro와 어댑터는 Node 22.23.4 이상을 요구한다. 현재 Node 22.24.0에서 호환성을 확인했다. |
 | RSS / 사이트맵 | `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8 | 기본 및 하위 경로에서 생성된 XML과 게시물 URL을 대조했다. |
 | Tailwind CSS / Vite 플러그인 | Tailwind 4.3.5, `@tailwindcss/vite` 4.3.5 | Astro 메이저 버전을 올릴 때 Vite 플러그인 호환성을 다시 확인한다. |
-| Markdown / 검색 / 전환 | Expressive Code 0.44.4, Pagefind 1.6.0, `@swup/astro` 1.8.0, Swup 4.10.0 | Pagefind의 설치 버전을 빌드 출력 및 브라우저 요청 경로에 사용한다. |
-| 타입 검사 / 포맷터 | TypeScript 5.9.3, `@astrojs/check` 0.9.12, Biome 2.6.10 | 검사기 0.9.12와 Svelte 어댑터 9.1.7은 TypeScript 6까지 지원한다. Biome 설정 스키마를 2.6.10으로 이관했다. |
+| Markdown / 검색 / 전환 | Expressive Code 0.44.4, KaTeX 0.19.1, Pagefind 1.6.0, `@swup/astro` 1.8.0, Swup 4.10.0 | Pagefind의 설치 버전을 빌드 출력 및 브라우저 요청 경로에 사용한다. |
+| 타입 검사 / 포맷터 | TypeScript 6.0.3, `@astrojs/check` 0.9.12, Biome 2.6.10 | 검사기 0.9.12와 Svelte 어댑터 9.1.7은 TypeScript 6까지 지원한다. Biome 설정 스키마를 2.6.10으로 이관했다. |
 
 호환 범위는 버전별 배포 메타데이터에서 확인할 수 있다. [Astro 7.5.1](https://registry.npmjs.org/astro/7.5.1) · [Svelte 어댑터 9.1.7](https://registry.npmjs.org/@astrojs%2fsvelte/9.1.7) · [Astro 검사기 0.9.12](https://registry.npmjs.org/@astrojs%2fcheck/0.9.12)
 
@@ -72,7 +72,24 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - **6단계 완료.** Pagefind 1.6.0, `@swup/astro` 1.8.0과 Swup 4.10.0, Sharp 0.35.6, Biome 2.6.10을 적용했다. 호환 범위에서 글꼴, Material Symbols, Tailwind typography, OverlayScrollbars, HTML 정제와 AST 관련 패키지도 갱신했다. Biome 설정은 기존 검사 범위를 보존하기 위해 새로 지원하는 Markdown을 제외한다.
 - Chromium 데스크톱·모바일에서 루트와 `/journal/` 양쪽을 검증했다. 같은 주소에서 5단계 빌드의 Pagefind 1.4.0으로 검색하고 브라우저 HTTP 캐시를 유지한 채 6단계 빌드로 교체했다. 구버전 파일이 캐시에 남아 있는 동안 새 런타임·워커·색인이 모두 `pagefind-1.6.0/` 경로에서 로드됐다. 검색 결과로 글을 연 뒤 Swup으로 홈에 돌아와 다시 검색했고 테마 유지와 초안 제외도 확인했다. 두 빌드 모두 기존 정적 페이지 8개, RSS 항목 5개, 사이트맵 주소와 Pagefind 색인 6페이지를 확인했다.
 - pnpm 12.29.0을 별도 커밋으로 올렸다. 24시간 출시 유예에는 5단계 잠금 파일에 있던 8개 버전만 예외로 두었고, 의존성 설치 스크립트는 `@parcel/watcher`, `esbuild`, `sharp`에 허용했다. 잠금 파일로 새로 설치해 peer 검사, `pnpm check`, Biome 검사, Sharp 이미지 최적화, Pagefind 바이너리 실행을 확인했다. [pnpm 출시 유예 설정](https://pnpm.io/settings/dependency-resolution#minimumreleaseage) · [설치 스크립트 설정](https://pnpm.io/settings/build#allowbuilds)
-- TypeScript 7은 현재 Astro 검사기·Svelte 어댑터의 peer 범위를 벗어나 보류했다. `astro-icon` 1.2.0은 로컬 아이콘 디렉터리 경고가 해소되면 다시 확인한다. `parse5` 8, `@iconify/svelte` 5, `@rollup/plugin-yaml` 5, `remark-directive` 4, `remark-directive-rehype` 1, KaTeX 0.19는 각각 호출부 호환성이나 렌더링 결과를 비교하는 별도 변경으로 검토한다.
+- TypeScript, 아이콘, HTML 파서, Markdown 플러그인과 KaTeX의 별도 호환성 검증은 아래 후속 검토에 기록했다.
+
+## 보류한 의존성 후속 검토
+
+| 패키지 | 검토 결과 |
+| --- | --- |
+| TypeScript | 6.0.3을 적용했다. 6.0에서 폐기 예정인 `baseUrl`을 제거하고 별칭 대상 경로를 `tsconfig.json` 기준으로 명시했다. 게시물의 라이선스 설정 import도 기존 `@/` 별칭으로 옮겼다. 7.0.2는 `@astrojs/check`, `@astrojs/svelte`, Volar, `svelte2tsx`가 peer 검사에서 거부했다. 각 도구가 안정판 TypeScript 7에 대한 지원을 선언하면 다시 검증한다. [TypeScript 6.0 릴리스](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/) |
+| `parse5` | 8.1.1을 적용했다. 글 사이의 Markdown 링크와 RSS 본문을 처리하는 HTML 파서 API는 그대로 쓸 수 있다. [parse5 API](https://parse5.js.org/) |
+| `remark-directive` | 4.0.0을 적용했다. 기존 커스텀 파서로 GitHub 스타일 경고문, 제목이 있는 directive, GitHub 카드, 인라인 스포일러를 렌더링한다. |
+| `remark-directive-rehype` | 패키지를 제거했다. Astro 설정에서 불러오는 것은 같은 이름의 저장소 내부 파일이며 커스텀 라벨 처리도 그 파일에 있다. |
+| `@rollup/plugin-yaml` | 패키지를 제거했다. Rollup·Vite 설정이나 소스에서 플러그인을 호출하는 곳이 없다. `pagefind.yml`은 Pagefind CLI가 직접 읽는다. |
+| `@iconify/svelte` | 5.2.5를 적용했다. 현재 Svelte 5가 peer 범위를 충족하며 기존 아이콘 속성을 그대로 쓴다. |
+| `astro-icon` | 1.2.0을 적용했다. 기본 `src/icons/` 디렉터리를 저장소에 포함하고 실제 설치된 Material Symbols 컬렉션 이름을 설정에 명시했다. [Astro Icon 설정](https://www.npmjs.com/package/astro-icon#configuration) |
+| KaTeX | 0.19.1을 적용했다. pnpm 카탈로그에서 버전을 관리하고 `rehype-katex` 및 `micromark-extension-math`의 KaTeX만 지정해 렌더러와 CSS·폰트를 같은 버전으로 맞췄다. 두 패키지가 0.19를 정식 지원하면 해당 재지정을 제거한다. [KaTeX 0.19.1 릴리스](https://github.com/KaTeX/KaTeX/releases/tag/v0.19.1) · [rehype-katex 호환성 논의](https://github.com/remarkjs/remark-math/issues/121) |
+
+- Node 22.24.0과 pnpm 12.29.0으로 두 검증 복사본의 잠금 파일 설치, peer 검사, `pnpm build`, `pnpm check`, Biome 검사를 통과했다. 기본 빌드에서 정적 페이지 8개, RSS 항목 5개, Pagefind 색인 6페이지를 확인했다. 하위 경로 검증에는 상대 링크·본문 이미지·경고문·수식이 있는 공개 테스트 글 두 개를 추가했다.
+- Chromium 데스크톱·모바일의 루트 및 `/journal/` 미리보기에서 Astro와 Svelte 아이콘, 메뉴 키보드 조작, 검색, Swup 이동, 코드 복사, GitHub 카드와 스포일러를 확인했다. 외부 아이콘 및 GitHub 응답은 테스트 데이터로 제공했다. RSS와 사이트맵의 글 경로를 대조했고, KaTeX는 수식이 있는 글·소개 페이지에서 스타일과 폰트가 로드되고 Swup으로 수식 없는 페이지를 열면 스타일이 제거됐다.
+- 새 잠금 파일에서 빠진 `@parcel/watcher`와 `esbuild`의 설치 스크립트 허용 항목을 제거했다. 별도 `pnpm type-check` 명령의 `--isolatedDeclarations` 진단 15건은 TypeScript 5.9 기준선과 일치했다.
 
 ## 단계별 통과 기준과 복구
 
