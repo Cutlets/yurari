@@ -2,7 +2,7 @@
 
 基于 [Fuwari](https://github.com/saicaca/fuwari) 的 [Astro](https://astro.build) 静态博客模板，已在 Node.js 26.15.0 LTS 和 pnpm 12.29.0 下验证。
 
-[原版 Fuwari 演示](https://fuwari.vercel.app)
+[Yurari 演示 (Cloudflare)](https://yurari-demo.dotguin.io/) · [原版 Fuwari 演示](https://fuwari.vercel.app)
 
 ![Fuwari 预览](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 

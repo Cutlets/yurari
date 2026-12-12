@@ -4,7 +4,7 @@
 
 [의존성 업그레이드 계획](dependency-upgrade-plan.md)
 
-[**원본 Fuwari 데모**](https://fuwari.vercel.app)
+[**Yurari 데모 (Cloudflare)**](https://yurari-demo.dotguin.io/) · [**원본 Fuwari 데모**](https://fuwari.vercel.app)
 
 ![Fuwari 미리보기](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
@@ -30,6 +30,14 @@
 5. 빌드 환경 변수 `SITE_URL`에 배포 URL을 지정합니다. `/journal/` 같은 하위 경로에 배포한다면 [`astro.config.mjs`](../astro.config.mjs)의 `base`에 해당 경로를 지정합니다. `pnpm build`를 실행하고 `dist/`를 정적 호스팅에 배포합니다. [Astro 배포 가이드](https://docs.astro.build/en/guides/deploy/)
 
 Pagefind 검색은 `pnpm build` 후 `pnpm preview`를 실행해 확인할 수 있습니다.
+
+## Fuwari에서 이전하기
+
+- [`.nvmrc`](../.nvmrc)에 지정된 Node.js와 pnpm 12.29.0을 사용합니다. `pnpm install --frozen-lockfile`로 Yurari의 잠금 파일에 맞춰 설치합니다.
+- 빌드 환경 변수 `SITE_URL`에 공개 주소를 지정하면 사이트맵이 생성되고 RSS 링크에 해당 도메인이 반영됩니다.
+- `tailwind.config.cjs`와 `postcss.config.mjs`에서 수정한 Tailwind 3 설정을 [전역 CSS](../src/styles/global.css) 또는 Vite 설정으로 옮깁니다. Tailwind 4의 지원 브라우저는 Chrome 111+, Safari 16.4+, Firefox 128+입니다. [Tailwind 업그레이드 가이드](https://tailwindcss.com/docs/upgrade-guide)
+- 직접 수정한 Astro 콘텐츠 컬렉션은 로더와 함께 `src/content.config.ts`로 옮깁니다. `entry.slug`는 `entry.id`로, `entry.render()`는 `render(entry)`로 바꿉니다. Markdown 플러그인 설정은 `astro.config.mjs`의 `unified()`에 넣습니다. [Astro 콘텐츠 컬렉션 마이그레이션](https://docs.astro.build/en/guides/upgrade-to/v6/#removed-legacy-content-collections)
+- 검색에서 `/pagefind/`를 직접 참조했다면 `/pagefind-<버전>/` 경로로 변경합니다. RSS 본문 HTML을 파싱하는 경우 새 출력에서 선택자가 동작하는지 확인합니다.
 
 ## ⚙️ 게시물의 머리말 설정
 

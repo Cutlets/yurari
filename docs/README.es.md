@@ -2,7 +2,7 @@
 
 Una plantilla de blog estático basada en [Fuwari](https://github.com/saicaca/fuwari) y construida con [Astro](https://astro.build). Probada con Node.js 26.15.0 LTS y pnpm 12.29.0.
 
-[Demo de Fuwari](https://fuwari.vercel.app)
+[Demo de Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [Demo de Fuwari](https://fuwari.vercel.app)
 
 ![Vista previa de Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 

@@ -2,7 +2,7 @@
 
 Mẫu blog tĩnh dựa trên [Fuwari](https://github.com/saicaca/fuwari) và được xây dựng bằng [Astro](https://astro.build). Đã kiểm tra với Node.js 26.15.0 LTS và pnpm 12.29.0.
 
-[Bản demo Fuwari gốc](https://fuwari.vercel.app)
+[Bản demo Yurari (Cloudflare)](https://yurari-demo.dotguin.io/) · [Bản demo Fuwari gốc](https://fuwari.vercel.app)
 
 ![Hình ảnh xem trước của Fuwari](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 

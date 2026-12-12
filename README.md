@@ -4,7 +4,7 @@ A static blog template built with [Astro](https://astro.build) and based on [Fuw
 
 [Dependency upgrade plan (한국어)](docs/dependency-upgrade-plan.md)
 
-[**Upstream Fuwari demo**](https://fuwari.vercel.app)
+[**Yurari demo (Cloudflare)**](https://yurari-demo.dotguin.io/) · [**Upstream Fuwari demo**](https://fuwari.vercel.app)
 
 ![Fuwari preview](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
 
@@ -39,6 +39,14 @@ A static blog template built with [Astro](https://astro.build) and based on [Fuw
 5. Set the `SITE_URL` build environment variable to your production URL. If you publish under a subpath such as `/journal/`, set `base` in [`astro.config.mjs`](astro.config.mjs). Run `pnpm build` and publish `dist/` to a static host. [Astro deployment guide](https://docs.astro.build/en/guides/deploy/)
 
 To try Pagefind search locally, run `pnpm build` and then `pnpm preview`.
+
+## Migrating from Fuwari
+
+- Use the Node.js version pinned in [`.nvmrc`](.nvmrc) and pnpm 12.29.0. Install dependencies from Yurari’s lockfile with `pnpm install --frozen-lockfile`.
+- Set `SITE_URL` to your public URL at build time so Yurari generates the sitemap and uses your domain in RSS links.
+- Move custom Tailwind 3 settings from `tailwind.config.cjs` and `postcss.config.mjs` to the [global stylesheet](src/styles/global.css) or Vite configuration. Tailwind 4 targets Chrome 111+, Safari 16.4+, and Firefox 128+. [Tailwind upgrade guide](https://tailwindcss.com/docs/upgrade-guide)
+- Move custom Astro collections to `src/content.config.ts` with a content loader. Replace `entry.slug` with `entry.id` and `entry.render()` with `render(entry)`. Put custom Markdown plugins inside `unified()` in `astro.config.mjs`. [Astro content collection migration](https://docs.astro.build/en/guides/upgrade-to/v6/#removed-legacy-content-collections)
+- Update hardcoded `/pagefind/` URLs to the versioned `/pagefind-<version>/` path. If you parse RSS body HTML, check your selectors against the new output.
 
 ## 📝 Frontmatter of Posts
 
