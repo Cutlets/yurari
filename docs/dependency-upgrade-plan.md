@@ -8,12 +8,12 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 
 | 구성 요소 | 현재 | 업그레이드 후보와 제약 |
 | --- | --- | --- |
-| Node.js / pnpm | Node 22.24.0 / pnpm 9.14.4 | pnpm 12.29.0은 잠금 파일과 설치 스크립트 정책을 별도 변경에서 검증한다. |
+| Node.js / pnpm | Node 22.24.0 / pnpm 12.29.0 | pnpm 변경은 잠금 파일과 설치 스크립트 정책을 포함해 별도 커밋으로 검증했다. |
 | Astro / Svelte | Astro 7.5.1, Vite 8.4.2, 어댑터 9.1.7, Svelte 5.60.2 | Astro와 어댑터는 Node 22.23.4 이상을 요구한다. 현재 Node 22.24.0에서 호환성을 확인했다. |
 | RSS / 사이트맵 | `@astrojs/rss` 4.0.20, `@astrojs/sitemap` 3.7.8 | 기본 및 하위 경로에서 생성된 XML과 게시물 URL을 대조했다. |
 | Tailwind CSS / Vite 플러그인 | Tailwind 4.3.5, `@tailwindcss/vite` 4.3.5 | Astro 메이저 버전을 올릴 때 Vite 플러그인 호환성을 다시 확인한다. |
-| Markdown / 검색 / 전환 | Expressive Code 0.44.4, Pagefind 1.4.0, `@swup/astro` 1.7.0 | Pagefind 1.6.0과 Swup 통합 1.8.0을 후보로 둔다. Astro 7에서 Markdown 처리기와 Expressive Code 플러그인 동작을 다시 확인한다. |
-| 타입 검사 / 포맷터 | TypeScript 5.9.3, `@astrojs/check` 0.9.12, Biome 2.2.5 | 우선 TypeScript 5.9.3을 유지한다. 검사기 0.9.12와 Svelte 어댑터 9.1.7은 TypeScript 6까지 지원한다. Biome 2.6.10과 설정 스키마는 별도로 검증한다. |
+| Markdown / 검색 / 전환 | Expressive Code 0.44.4, Pagefind 1.6.0, `@swup/astro` 1.8.0, Swup 4.10.0 | Pagefind의 설치 버전을 빌드 출력 및 브라우저 요청 경로에 사용한다. |
+| 타입 검사 / 포맷터 | TypeScript 5.9.3, `@astrojs/check` 0.9.12, Biome 2.6.10 | 검사기 0.9.12와 Svelte 어댑터 9.1.7은 TypeScript 6까지 지원한다. Biome 설정 스키마를 2.6.10으로 이관했다. |
 
 호환 범위는 버전별 배포 메타데이터에서 확인할 수 있다. [Astro 7.5.1](https://registry.npmjs.org/astro/7.5.1) · [Svelte 어댑터 9.1.7](https://registry.npmjs.org/@astrojs%2fsvelte/9.1.7) · [Astro 검사기 0.9.12](https://registry.npmjs.org/@astrojs%2fcheck/0.9.12)
 
@@ -40,7 +40,7 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 
 - **공개 글 누락 · 1단계부터 검사.** 큰 이미지와 수식이 있는 글을 한꺼번에 배포할 때 일부 글의 HTML이 빠졌다는 보고가 있다. Yurari 기본 빌드에서는 공개 글 5개의 HTML과 RSS 항목 5개를 확인했다. 보고자가 추정한 메모리 부족은 확인되지 않았다. 컬렉션 이관 전에 공개 예정 URL 목록을 저장하고, 중첩 글·큰 이미지·수식·초안을 포함한 빌드에서 URL별로 HTML과 RSS 링크를 대조한다. 공개 글 하나라도 빠지거나 초안이 노출되면 배포를 중단한다. [이슈 #757](https://github.com/saicaca/fuwari/issues/757)
 - **전역 CSS 누락 · 3단계 Tailwind 교체 전 수정.** `ImageWrapper.astro`의 파일 탐색 범위만 이미지 확장자로 좁히자 빌드는 성공했지만 결과 CSS에서 `.card-base`, `.float-panel-closed`, `--radius-large` 선언이 사라졌다. 공통 레이아웃에서 CSS와 Stylus를 명시적으로 불러온 뒤 이미지 탐색 범위를 좁힌다. 깨끗한 빌드와 미리보기에서 카드·닫힌 메뉴·본문 링크·코드 복사 버튼·글 표지를 확인한다. 기존 #766의 파일 간 `@apply` 문제도 같은 변경에서 재검사한다. [이슈 #775](https://github.com/saicaca/fuwari/issues/775) · [PR #783](https://github.com/saicaca/fuwari/pull/783)
-- **재방문자의 검색 중단 · 6단계 Pagefind 교체 전 수정.** `Navbar.astro`는 고정 경로 `/pagefind/pagefind.js`를 읽는다. 업스트림에서는 브라우저에 남은 구버전 런타임과 새 색인이 섞이면 검색 결과가 나오지 않았다. 빌드 출력과 로더·워커·색인 경로를 설치된 Pagefind 버전에서 함께 파생한다. 이전 빌드에서 검색한 브라우저의 캐시를 유지한 채 새 빌드를 제공하고, 루트와 하위 경로 배포 양쪽에서 글을 검색해 열 수 있어야 한다. Yurari에서는 고정 경로를 확인했고 두 배포 간 캐시 시험은 이 단계에서 수행한다. [이슈 #774](https://github.com/saicaca/fuwari/issues/774) · [PR #785](https://github.com/saicaca/fuwari/pull/785)
+- **재방문자의 검색 중단 · 6단계에서 수정.** 기존 `Navbar.astro`는 고정 경로 `/pagefind/pagefind.js`를 읽었다. 업스트림에서는 브라우저에 남은 구버전 런타임과 새 색인이 섞이면 검색 결과가 나오지 않았다. 빌드 출력과 로더·워커·색인 경로를 설치된 Pagefind 버전에서 함께 파생한다. 이전 빌드에서 검색한 브라우저의 캐시를 유지한 채 새 빌드를 제공하고, 루트와 하위 경로 배포 양쪽에서 글을 검색해 열 수 있어야 한다. [이슈 #774](https://github.com/saicaca/fuwari/issues/774) · [PR #785](https://github.com/saicaca/fuwari/pull/785)
 
 ### 기능별 수정과 통과 기준
 
@@ -56,7 +56,7 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - **RSS 본문 · 5단계 Markdown 처리기 확정 후.** 사이트와 RSS가 각각 Astro와 `markdown-it`으로 같은 글을 렌더링한다. 현재 `markdown-extended` 글의 RSS 본문에는 `:::note`와 `::github`가 원문 그대로 보인다. Astro가 렌더링한 본문을 피드에서 재사용하고 기존 HTML 정제를 유지한다. 피드 리더에서 경고문 본문·코드·링크가 읽히고, 루트와 하위 경로 배포에서 상대 이미지와 링크가 올바른 절대 URL로 풀리며, RSS가 유효한 XML이어야 한다. [이슈 #426](https://github.com/saicaca/fuwari/issues/426) · [PR #712](https://github.com/saicaca/fuwari/pull/712)
 - **수식 없는 페이지의 로딩 비용 · 5단계 이후.** 공통 레이아웃에서 KaTeX CSS를 불러와 홈과 `video` 글도 KaTeX 폰트 정의가 든 스타일시트를 참조한다. 렌더링된 콘텐츠에 수식이 있는 페이지에서만 수식 스타일을 로드하도록 개선한다. 홈·일반 글·수식 글의 CSS 요청과 전송량을 같은 조건에서 비교하고, 일반 글에서 수식 글로 Swup 이동한 뒤에도 인라인·블록 수식이 정상 표시되는지 확인한다. [PR #778](https://github.com/saicaca/fuwari/pull/778)
 
-## 1–5단계 실행 결과
+## 1–6단계 실행 결과
 
 - **1단계 완료.** `.nvmrc`에 Node 22.24.0을 고정했다. Svelte 어댑터 7.2.3에서 테마 버튼과 아카이브 props를 정리해 `pnpm check`의 오류·경고·힌트를 모두 해소했다.
 - **2단계 완료.** `posts`와 `spec`을 Content Layer로 이관했다. 이관 전후 정적 페이지 8개, 공개 글 5개, RSS 항목 5개, Pagefind 색인 6개를 대조했다. 공개 글 경로는 `/posts/expressive-code/`, `/posts/guide/`, `/posts/markdown-extended/`, `/posts/markdown/`, `/posts/video/`이며 RSS와 사이트맵도 일치했다.
@@ -69,6 +69,10 @@ Yurari 초기 커밋 `4c407d8`은 Fuwari `6d39b0d`와 같은 파일 트리를 �
 - **5단계 완료.** Astro 7.5.1, Vite 8.4.2, Svelte 어댑터 9.1.7, Tailwind Vite 플러그인 4.3.5 조합을 확인했다. Markdown은 `@astrojs/markdown-remark` 7.4.0의 `unified()`를 사용하며 GitHub 경고문 다섯 종류와 기존 directive 제목이 표시된다. [Astro 7 전환 가이드](https://docs.astro.build/en/guides/upgrade-to/v7/)
 - RSS 본문은 Astro Container로 렌더링한 HTML을 정제해 사용한다. 하위 경로의 글 링크와 최적화된 본문 이미지가 절대 URL로 바뀌고, 경고문·코드·MathML이 피드에 포함되는 것을 확인했다. 잠금 파일 설치, peer 검사, 타입 검사 및 기본·하위 경로 빌드가 통과했다.
 - 렌더링된 수식이 있는 글과 소개 페이지에서만 KaTeX 스타일을 요청한다. 기본 홈이 참조하는 CSS 총량은 압축 전 기준 약 29 kB 줄었다. Chromium의 데스크톱·모바일에서 Swup으로 수식이 있는 글에 들어갔다가 홈으로 돌아올 때 KaTeX 스타일이 추가·제거되는 것과 수식 폰트 로딩을 확인했다.
+- **6단계 완료.** Pagefind 1.6.0, `@swup/astro` 1.8.0과 Swup 4.10.0, Sharp 0.35.6, Biome 2.6.10을 적용했다. 호환 범위에서 글꼴, Material Symbols, Tailwind typography, OverlayScrollbars, HTML 정제와 AST 관련 패키지도 갱신했다. Biome 설정은 기존 검사 범위를 보존하기 위해 새로 지원하는 Markdown을 제외한다.
+- Chromium 데스크톱·모바일에서 루트와 `/journal/` 양쪽을 검증했다. 같은 주소에서 5단계 빌드의 Pagefind 1.4.0으로 검색하고 브라우저 HTTP 캐시를 유지한 채 6단계 빌드로 교체했다. 구버전 파일이 캐시에 남아 있는 동안 새 런타임·워커·색인이 모두 `pagefind-1.6.0/` 경로에서 로드됐다. 검색 결과로 글을 연 뒤 Swup으로 홈에 돌아와 다시 검색했고 테마 유지와 초안 제외도 확인했다. 두 빌드 모두 기존 정적 페이지 8개, RSS 항목 5개, 사이트맵 주소와 Pagefind 색인 6페이지를 확인했다.
+- pnpm 12.29.0을 별도 커밋으로 올렸다. 24시간 출시 유예에는 5단계 잠금 파일에 있던 8개 버전만 예외로 두었고, 의존성 설치 스크립트는 `@parcel/watcher`, `esbuild`, `sharp`에 허용했다. 잠금 파일로 새로 설치해 peer 검사, `pnpm check`, Biome 검사, Sharp 이미지 최적화, Pagefind 바이너리 실행을 확인했다. [pnpm 출시 유예 설정](https://pnpm.io/settings/dependency-resolution#minimumreleaseage) · [설치 스크립트 설정](https://pnpm.io/settings/build#allowbuilds)
+- TypeScript 7은 현재 Astro 검사기·Svelte 어댑터의 peer 범위를 벗어나 보류했다. `astro-icon` 1.2.0은 로컬 아이콘 디렉터리 경고가 해소되면 다시 확인한다. `parse5` 8, `@iconify/svelte` 5, `@rollup/plugin-yaml` 5, `remark-directive` 4, `remark-directive-rehype` 1, KaTeX 0.19는 각각 호출부 호환성이나 렌더링 결과를 비교하는 별도 변경으로 검토한다.
 
 ## 단계별 통과 기준과 복구
 

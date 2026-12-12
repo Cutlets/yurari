@@ -1,0 +1,14 @@
+# These exact versions were already pinned by the Astro 7 upgrade.
+minimumReleaseAgeExclude:
+  - "@astrojs/sitemap@3.7.8"
+  - "@astrojs/vite-plugin-astro@0.1.6"
+  - "@babel/parser@7.29.19"
+  - acorn@8.19.2
+  - astro@7.5.1
+  - exsolve@1.3.1
+  - postcss@8.5.35
+  - svelte2tsx@0.7.65
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+  sharp: true
