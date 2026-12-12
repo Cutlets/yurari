@@ -15,6 +15,7 @@ import rehypeSlug from "rehype-slug";
 import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
+import { pagefindDirectory } from "./scripts/pagefind-config.mjs";
 import { expressiveCodeConfig } from "./src/config.ts";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
@@ -157,5 +158,6 @@ export default defineConfig({
 	},
 	vite: {
 		plugins: [tailwindcss()],
+		define: { __PAGEFIND_DIRECTORY__: JSON.stringify(pagefindDirectory) },
 	},
 });

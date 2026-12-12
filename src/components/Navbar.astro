@@ -10,6 +10,7 @@ import DisplaySettings from "./widget/DisplaySettings.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 
 const className = Astro.props.class;
+const pagefindPath = url(`/${__PAGEFIND_DIRECTORY__}/`);
 
 let links: NavBarLink[] = navBarConfig.links.map(
 	(item: NavBarLink | LinkPreset): NavBarLink => {
@@ -84,17 +85,14 @@ document.addEventListener("click", (event) => {
 document.addEventListener("keydown", dismissNavbarPanel);
 </script>
 
-{import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
+{import.meta.env.PROD && <script is:inline define:vars={{basePath: pagefindPath, baseUrl: url("/")}}>
 async function loadPagefind() {
     try {
-        const response = await fetch(scriptUrl, { method: 'HEAD' });
-        if (!response.ok) {
-            throw new Error(`Pagefind script not found: ${response.status}`);
-        }
-
-        const pagefind = await import(scriptUrl);
+        const pagefind = await import(`${basePath}pagefind.js`);
 
         await pagefind.options({
+            basePath,
+            baseUrl,
             excerptLength: 20
         });
 
