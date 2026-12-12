@@ -1,0 +1,15 @@
+@import "tailwindcss" source("../");
+@import "./main.css";
+@import "./transition.css";
+@import "./scrollbar.css";
+@import "./markdown.css";
+@import "./photoswipe.css";
+@import "./expressive-code.css";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+}

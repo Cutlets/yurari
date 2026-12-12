@@ -3,6 +3,7 @@ import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants.ts";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
+import { setNavbarPanelOpen } from "@utils/navbar-panels";
 import {
 	applyThemeToDocument,
 	getStoredTheme,
@@ -15,6 +16,7 @@ let { label }: { label: string } = $props();
 
 const seq: LIGHT_DARK_MODE[] = [LIGHT_MODE, DARK_MODE, AUTO_MODE];
 let mode: LIGHT_DARK_MODE = $state(AUTO_MODE);
+let panel: HTMLDivElement;
 
 onMount(() => {
 	mode = getStoredTheme();
@@ -38,7 +40,12 @@ function switchScheme(newMode: LIGHT_DARK_MODE) {
 	setTheme(newMode);
 }
 
-function toggleScheme() {
+function activate(event: MouseEvent) {
+	if (event.detail === 0 && panel.getClientRects().length > 0) {
+		setNavbarPanelOpen(panel, panel.inert);
+		return;
+	}
+
 	let i = 0;
 	for (; i < seq.length; i++) {
 		if (seq[i] === mode) {
@@ -49,19 +56,29 @@ function toggleScheme() {
 }
 
 function showPanel() {
-	const panel = document.querySelector("#light-dark-panel");
-	panel.classList.remove("float-panel-closed");
+	if (panel.getClientRects().length > 0) setNavbarPanelOpen(panel, true);
 }
 
 function hidePanel() {
-	const panel = document.querySelector("#light-dark-panel");
-	panel.classList.add("float-panel-closed");
+	if (!panel.contains(document.activeElement)) setNavbarPanelOpen(panel, false);
+}
+
+function handleFocusOut(event: FocusEvent) {
+	if (
+		event.currentTarget instanceof HTMLElement &&
+		event.relatedTarget instanceof Node &&
+		!event.currentTarget.contains(event.relatedTarget)
+	) {
+		setNavbarPanelOpen(panel, false);
+	}
 }
 </script>
 
 <!-- z-50 make the panel higher than other float panels -->
-<div class="relative z-50" role="menu" tabindex="-1" onmouseleave={hidePanel}>
-    <button aria-label={label} role="menuitem" class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="scheme-switch" onclick={toggleScheme} onmouseenter={showPanel}>
+<div class="relative z-50" onpointerleave={hidePanel} onfocusout={handleFocusOut}>
+    <button aria-label={label} aria-controls="light-dark-panel" aria-expanded="false"
+            class="relative btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="scheme-switch"
+            onclick={activate} onmouseenter={showPanel}>
         <div class="absolute" class:opacity-0={mode !== LIGHT_MODE}>
             <Icon icon="material-symbols:wb-sunny-outline-rounded" class="text-[1.25rem]"></Icon>
         </div>
@@ -73,7 +90,8 @@ function hidePanel() {
         </div>
     </button>
 
-    <div id="light-dark-panel" class="hidden lg:block absolute transition float-panel-closed top-11 -right-2 pt-5" >
+    <div id="light-dark-panel" bind:this={panel} data-navbar-panel inert
+         class="hidden lg:block absolute transition float-panel-closed top-11 -right-2 pt-5">
         <div class="card-base float-panel p-2">
             <button class="flex transition whitespace-nowrap items-center !justify-start w-full btn-plain scale-animation rounded-lg h-9 px-3 font-medium active:scale-95 mb-0.5"
                     class:current-theme-btn={mode === LIGHT_MODE}
