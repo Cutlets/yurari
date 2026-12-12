@@ -75,10 +75,6 @@ Tất cả các lệnh được chạy từ thư mục gốc của dự án, t�
 | `pnpm astro ...`           | Chạy các lệnh CLI như `astro add`, `astro check`    |
 | `pnpm astro --help`        | Nhận trợ giúp sử dụng Astro CLI                       |
 
-## ✏️ Đóng góp
-
-Xem [Hướng dẫn đóng góp](https://github.com/saicaca/fuwari/blob/main/CONTRIBUTING.md) để biết thêm chi tiết về cách đóng góp cho dự án này.
-
 ## 📄 Giấy phép
 
 Dự án này đã được cấp Giấy phép MIT.

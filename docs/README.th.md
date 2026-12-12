@@ -75,10 +75,6 @@ lang: jp      # เขียนค่านี้เมื่อภาษาข�
 | `pnpm astro ...`           | รันคำสั่ง CLI เช่น `astro add`, `astro check`              |
 | `pnpm astro --help`        | แสดงวิธีใช้งาน Astro CLI                                  |
 
-## ✏️ การมีส่วนร่วม
-
-กรุณาอ่าน [แนวทางการมีส่วนร่วม](https://github.com/saicaca/fuwari/blob/main/CONTRIBUTING.md) สำหรับรายละเอียดวิธีการมีส่วนร่วมในโปรเจกต์นี้
-
 ## 📄 สัญญาอนุญาต
 
 โปรเจกต์นี้เผยแพร่ภายใต้สัญญาอนุญาตแบบ MIT License
