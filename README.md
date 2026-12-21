@@ -1,6 +1,6 @@
 # Yurari
 
-A static blog template built with [Astro](https://astro.build) and based on [Fuwari](https://github.com/saicaca/fuwari). The current build has been verified with Node.js 26.15.0 LTS and pnpm 12.29.0.
+A static blog template built with [Astro](https://astro.build) and based on [Fuwari](https://github.com/saicaca/fuwari). The current build has been verified with Node.js 26.15.1 LTS and pnpm 12.29.0.
 
 [Dependency upgrade plan (한국어)](docs/dependency-upgrade-plan.md)
 
